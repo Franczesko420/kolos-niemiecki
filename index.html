@@ -65,6 +65,14 @@ b.hl{color:var(--accent)}
   font:700 14px/1 var(--display); color:#111; background:var(--card2); transition:transform .15s}
 .me:hover{transform:scale(1.06)}
 .me svg{width:18px; height:18px; color:var(--ink2)}
+.me{position:relative}
+.me::after{content:""; position:absolute; right:-1px; bottom:-1px; width:10px; height:10px; border-radius:50%; box-shadow:0 0 0 2px rgba(22,22,23,1); display:none}
+.me[data-st="ok"]::after{display:block; background:var(--ok)}
+.me[data-st="busy"]::after,.me[data-st="pend"]::after{display:block; background:var(--accent); animation:blink 1s ease-in-out infinite alternate}
+.me[data-st="offline"]::after{display:block; background:var(--ink3)}
+.me[data-st="err"]::after{display:block; background:var(--red)}
+@keyframes blink{to{opacity:.35}}
+.pk-grid.still .pk{animation:none}
 @media (max-width:640px){ .brand .bt{display:none} .nav-in{padding:0 12px; gap:10px} .nbtn{padding:0 11px} }
 
 /* układ */
@@ -400,7 +408,7 @@ footer{max-width:1080px; margin:40px auto 0; padding:22px 20px 60px; border-top:
       <button class="btn plain" type="button" id="pkGuest">Ucz się bez profilu</button>
       <button class="btn plain" type="button" id="pkManage">Usuń profil</button>
     </div>
-    <p class="small muted pk-note">Profil zapamiętuje twoje wyniki i historię kolosów. Zapisuje się tylko w tej przeglądarce, bez hasła i bez wysyłania danych.</p>
+    <p class="small muted pk-note">Sprawdzam profile online…</p>
   </div>
   <form class="pk-box narrow" id="pkForm" hidden autocomplete="off">
     <div class="pk-prev" id="pkPrev">?</div>
@@ -823,7 +831,7 @@ footer{max-width:1080px; margin:40px auto 0; padding:22px 20px 60px; border-top:
 </section>
 </main>
 
-<footer>Strona do nauki, bez reklam, niezwiązana z wydawnictwem Hueber ani z uczelnią. Ćwiczenia są napisane od zera, bez treści podręcznika Motive. Wyniki zapisują się tylko w tej przeglądarce i nigdzie nie są wysyłane. Ctrl+P drukuje samą teorię jako ściągę.</footer>
+<footer>Strona do nauki, bez reklam, niezwiązana z wydawnictwem Hueber ani z uczelnią. Ćwiczenia są napisane od zera, bez treści podręcznika Motive. Bez profilu wyniki zostają tylko w tej przeglądarce. Profil (imię bez nazwiska, kolor, wyniki i historia kolosów) zapisuje się też w bazie Google Firebase w Warszawie, a każdy z linkiem widzi listę imion profili. Strona nie używa reklam ani analityki. Ctrl+P drukuje samą teorię jako ściągę.</footer>
 
 <div class="kbd" id="kbd" aria-label="Wstaw znak">
 <button>ä</button><button>ö</button><button>ü</button><button>ß</button><button>Ä</button><button>Ö</button><button>Ü</button></div>
@@ -1192,7 +1200,7 @@ const store={ key(k){ const c=Prof.cur(); return (c?"kn:p:"+c.id+":":"kn:")+k; }
 function saveBest(id,pct){
   if(!id) return; const b=store.get("best:"+id);
   if(b==null||pct>b){ store.set("best:"+id,pct); if(b!=null||pct>=80) toast(b==null?`Świetnie! <em>${pct}%</em>`:`Nowy rekord: <em>${pct}%</em> (było ${b}%)`); }
-  renderTiles(); renderDash();
+  renderTiles(); renderDash(); syncSoon();
 }
 let toastT=null;
 function toast(html){ const t=document.getElementById("toast"); t.innerHTML=html; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2600); }
@@ -1641,11 +1649,12 @@ function renderMe(){
   if(p){ meBtn.textContent=initial(p.name); meBtn.style.background=p.color; meBtn.title="Profil: "+p.name+" (kliknij, żeby zmienić)"; }
   else { meBtn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4.2-5.3 7.5-5.3s6.2 1.7 7.5 5.3" stroke-linecap="round"/></svg>`; meBtn.style.background=""; meBtn.title="Bez profilu (kliknij, żeby wybrać)"; }
 }
-function renderPicker(){
+function renderPicker(still){
   const list=Prof.list(), cur=Prof.curId();
-  pkGrid.innerHTML="";
+  pkGrid.innerHTML=""; pkGrid.classList.toggle("still",!!still);
   list.forEach((p,i)=>{
-    const best=JSON.parse(LS.get("kn:p:"+p.id+":best:kolos")||"null");
+    let best=null; try{ best=JSON.parse(LS.get("kn:p:"+p.id+":best:kolos")||"null"); }catch(e){}
+    if(best==null && remoteInfo[p.id]) best=remoteInfo[p.id].best.kolos??null;
     const b=mkEl("button","pk"); b.type="button"; b.style.animationDelay=(.08+i*.05)+"s"; b.dataset.id=p.id;
     if(p.id===cur) b.setAttribute("aria-current","true");
     b.innerHTML=`<span class="av" style="background:${p.color}">${esc(initial(p.name))}</span><span class="nm">${esc(p.name)}</span><span class="sub">${best!=null?"kolos: "+best+"%":"nowy"}</span><span class="x" aria-hidden="true">×</span>`;
@@ -1663,6 +1672,7 @@ function openPicker(){
   pick_.classList.remove("manage","leaving","fade"); document.getElementById("pkManage").textContent="Usuń profil";
   pkForm.hidden=true; pkList.hidden=false; renderPicker();
   pick_.hidden=false; document.documentElement.classList.add("pick-open");
+  refreshRemote();
 }
 function closePicker(){
   pick_.classList.add("fade");
@@ -1675,11 +1685,16 @@ function choose(id,btn){
   if(btn && !reduced()){ btn.classList.add("chosen"); pick_.classList.add("leaving"); setTimeout(closePicker,520); } else closePicker();
   afterSwitch(changed);
   const p=Prof.cur(); if(p) setTimeout(()=>toast(`Hallo, <em>${esc(p.name)}</em>!`),600);
+  syncNow();
 }
 function removeProfile(p){
-  if(!confirm(`Usunąć profil „${p.name}” i wszystkie jego wyniki? Tego nie da się cofnąć.`)) return;
+  const online=Sync.reach;
+  if(!confirm(online
+    ?`Usunąć profil „${p.name}” z tego urządzenia? Kopia online zostaje w bazie i możesz ją później znów wybrać z listy. Całkiem usunąć ją może tylko właściciel strony w konsoli Firebase.`
+    :`Usunąć profil „${p.name}” i jego wyniki z tego urządzenia?`)) return;
   try{ Object.keys(localStorage).filter(k=>k.startsWith("kn:p:"+p.id+":")).forEach(k=>localStorage.removeItem(k)); }catch(e){}
   Prof.save(Prof.list().filter(x=>x.id!==p.id));
+  const hid=new Set(hiddenIds()); hid.add(p.id); LS.set("kn:hidden",JSON.stringify([...hid]));
   if(Prof.curId()===p.id){ Prof.setCur(""); afterSwitch(true); }
   if(!Prof.list().length){ pick_.classList.remove("manage"); document.getElementById("pkManage").textContent="Usuń profil"; }
   renderPicker();
@@ -1699,9 +1714,17 @@ document.getElementById("pkName").addEventListener("input",()=>updPrev(false));
 document.getElementById("pkCancel").onclick=()=>{ pkForm.hidden=true; pkList.hidden=false; renderPicker(); };
 pkForm.addEventListener("submit",e=>{
   e.preventDefault();
-  const name=document.getElementById("pkName").value.trim().slice(0,20); if(!name) return;
-  const p={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,color:newColor,created:Date.now()};
-  Prof.save([...Prof.list(),p]);
+  const name=cleanName(document.getElementById("pkName").value); if(!name) return;
+  const id=slug(name);
+  // To samo imię = ten sam profil (tak przenosi się postęp na inne urządzenie)
+  let p=Prof.list().find(x=>x.id===id);
+  if(p) toast(`Profil <em>${esc(p.name)}</em> już jest – wybieram go`);
+  else {
+    const r=remoteInfo[id];
+    p={id,name:r?r.name:name,color:r?r.color:newColor,created:Date.now()};
+    Prof.save([...Prof.list(),p]);
+    LS.set("kn:hidden",JSON.stringify(hiddenIds().filter(x=>x!==id)));
+  }
   pkForm.hidden=true; pkList.hidden=false; renderPicker();
   const b=pkGrid.querySelector(`[data-id="${p.id}"]`); setTimeout(()=>choose(p.id,b),250);
 });
@@ -1714,6 +1737,118 @@ function afterSwitch(changed){
   if(changed) initExercises();
   renderTiles(); renderDash();
 }
+
+/* ======================= PROFILE ONLINE (Firestore w projekcie kolos-czasy) ======================= */
+// Jeden dokument na profil w kolekcji profiles_de. Każde urządzenie trzyma własną kopię i działa bez internetu.
+// Scalanie: najlepszy wynik = wyższy z dwóch, historia kolosów = suma wpisów (po dacie). Dane z bazy są sprawdzane, bo zapisać może każdy.
+const FB_URL="https://firestore.googleapis.com/v1/projects/kolos-czasy/databases/(default)/documents/profiles_de";
+const fold=s=>String(s).toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/ł/g,"l").replace(/ß/g,"ss");
+const slug=n=>fold(n).replace(/[^a-z0-9]+/g,"-").replace(/^-+/,"").slice(0,30).replace(/-+$/,"")||("p-"+Date.now().toString(36));
+const BAD_CHARS=new RegExp("["+[[0,31],[127,159],[173,173],[1564,1564],[8203,8207],[8232,8238],[8288,8303],[65279,65279]].map(([a,b])=>String.fromCharCode(a)+"-"+String.fromCharCode(b)).join("")+"]","g");
+const cleanName=s=>String(s==null?"":s).replace(BAD_CHARS,"").replace(/\s+/g," ").trim().slice(0,20);
+const okColor=c=>/^#[0-9a-f]{6}$/i.test(c)?c:COLORS[0];
+const hiddenIds=()=>{ try{ return JSON.parse(LS.get("kn:hidden"))||[]; }catch(e){ return []; } };
+const remoteInfo={};
+const Sync={state:"off",busy:false,again:false,reach:null};
+const numOr0=x=>{ x=Number(x); return isFinite(x)?x:0; };
+function cleanSnap(d){
+  const best={}, hist=[];
+  if(d && typeof d.best==="object" && !Array.isArray(d.best)) Object.keys(d.best).forEach(k=>{ if(/^[A-Za-z]{1,20}$/.test(k)) best[k]=Math.max(0,Math.min(100,Math.round(numOr0(d.best[k])))); });
+  if(d && Array.isArray(d.hist)) d.hist.slice(-50).forEach(h=>{ if(h && typeof h==="object") hist.push({d:numOr0(h.d),pts:Math.max(0,Math.min(50,numOr0(h.pts))),
+    pct:Math.max(0,Math.min(100,Math.round(numOr0(h.pct)))),parts:Array.isArray(h.parts)?h.parts.slice(0,3).map(numOr0):[],t:typeof h.t==="string"?h.t.slice(0,8):null}); });
+  return {best,hist};
+}
+function snapOf(id){
+  const pre="kn:p:"+id+":", d={best:{},hist:[]};
+  try{ Object.keys(localStorage).forEach(k=>{ if(k.startsWith(pre+"best:")) d.best[k.slice(pre.length+5)]=JSON.parse(localStorage.getItem(k)); });
+    d.hist=JSON.parse(localStorage.getItem(pre+"hist"))||[]; }catch(e){}
+  return cleanSnap(d);
+}
+function writeSnap(id,s){ const pre="kn:p:"+id+":"; Object.entries(s.best).forEach(([k,v])=>LS.set(pre+"best:"+k,JSON.stringify(v))); LS.set(pre+"hist",JSON.stringify(s.hist)); }
+function mergeSnap(a,b){
+  const best={...a.best}; Object.entries(b.best).forEach(([k,v])=>{ best[k]=Math.max(best[k]??0,v); });
+  const m=new Map(); [...a.hist,...b.hist].forEach(h=>m.set(h.d,h));
+  return {best,hist:[...m.values()].sort((x,y)=>x.d-y.d).slice(-12)};
+}
+const sameSnap=(a,b)=>{ const s=o=>JSON.stringify({best:Object.keys(o.best).sort().map(k=>[k,o.best[k]]),hist:o.hist.map(h=>h.d)}); return s(a)===s(b); };
+async function fcall(url,opts={},ms=10000){ const c=new AbortController(); const t=setTimeout(()=>c.abort(),ms);
+  try{ return await fetch(url,{...opts,signal:c.signal,cache:"no-store"}); } finally{ clearTimeout(t); } }
+const fstr=(f,k)=>f && f[k] && typeof f[k].stringValue==="string"?f[k].stringValue:"";
+function parseDoc(j){
+  const id=String(j.name||"").split("/").pop(), f=j.fields||{}; let d={};
+  try{ d=JSON.parse(fstr(f,"data")||"{}")||{}; }catch(e){}
+  return {id,name:cleanName(fstr(f,"name"))||id,color:okColor(fstr(f,"color")),snap:cleanSnap(d),ut:String(j.updateTime||"")};
+}
+async function fbList(){
+  const r=await fcall(FB_URL+"?pageSize=300"); if(!r.ok) throw new Error("http "+r.status);
+  const j=await r.json(); return (j.documents||[]).map(parseDoc).filter(p=>/^[a-z0-9-]{1,30}$/.test(p.id));
+}
+async function fbGet(id){ const r=await fcall(FB_URL+"/"+id); if(r.status===404) return null; if(!r.ok) throw new Error("http "+r.status); return parseDoc(await r.json()); }
+async function fbPut(p,snap,ut){
+  const pre=ut?"currentDocument.updateTime="+encodeURIComponent(ut):"currentDocument.exists=false";
+  const r=await fcall(`${FB_URL}/${p.id}?${pre}`,{method:"PATCH",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({fields:{name:{stringValue:p.name},color:{stringValue:p.color},data:{stringValue:JSON.stringify(snap)},v:{integerValue:"1"}}})});
+  if(r.ok) return;
+  const t=await r.text();
+  if(r.status===409||/FAILED_PRECONDITION|ALREADY_EXISTS|ABORTED/.test(t)){ const e=new Error("conflict"); e.conflict=true; throw e; }
+  throw new Error("http "+r.status);
+}
+const isOffline=e=>e instanceof TypeError||(e && e.name==="AbortError")||navigator.onLine===false;
+function setSync(s){ Sync.state=s; meBtn.dataset.st=s;
+  const p=Prof.cur(); if(p) meBtn.title=`Profil: ${p.name} · ${({ok:"zapisano online",busy:"zapisuję…",pend:"zapisuję…",offline:"brak internetu, zapiszę później",err:"baza profili niedostępna, zapisano na tym urządzeniu"})[s]||""} (kliknij, żeby zmienić)`; }
+function patchProfile(id,patch){ const l=Prof.list(); const i=l.findIndex(x=>x.id===id); if(i<0) return; const n={...l[i],...patch};
+  if(n.name!==l[i].name||n.color!==l[i].color){ l[i]=n; Prof.save(l); renderMe(); renderDash(); } }
+async function syncNow(){
+  const p=Prof.cur(); if(!p){ setSync("off"); return; }
+  if(Sync.busy){ Sync.again=true; return; }
+  Sync.busy=true; setSync("busy");
+  try{
+    for(let i=0;i<4;i++){
+      const remote=await fbGet(p.id);
+      const local=snapOf(p.id);
+      const merged=remote?mergeSnap(local,remote.snap):local;
+      if(!sameSnap(merged,local)){ writeSnap(p.id,merged); renderTiles(); renderDash(); }
+      if(remote) patchProfile(p.id,{name:remote.name,color:remote.color});
+      if(remote && sameSnap(merged,remote.snap)) break;
+      try{ await fbPut(remote?{...p,name:remote.name,color:remote.color}:p, merged, remote&&remote.ut); break; }
+      catch(e){ if(!e.conflict) throw e; }
+    }
+    Sync.reach=true; setSync("ok");
+  }catch(e){ if(!isOffline(e)) Sync.reach=false; setSync(isOffline(e)?"offline":"err"); }
+  Sync.busy=false;
+  if(Sync.again){ Sync.again=false; syncNow(); }
+}
+let syncT=null;
+function syncSoon(){ if(!Prof.cur()) return; clearTimeout(syncT); setSync("pend"); syncT=setTimeout(syncNow,1200); }
+async function refreshRemote(){
+  const note=document.querySelector(".pk-note");
+  try{
+    const list=await fbList(); Sync.reach=true;
+    const hid=new Set(hiddenIds()), local=Prof.list(); let added=false;
+    list.forEach(r=>{ remoteInfo[r.id]=r; if(hid.has(r.id)) return;
+      const l=local.find(x=>x.id===r.id);
+      if(!l){ local.push({id:r.id,name:r.name,color:r.color,created:0}); added=true; }
+      else if(l.name!==r.name||l.color!==r.color){ l.name=r.name; l.color=r.color; added=true; } });
+    if(added) Prof.save(local);
+    note.textContent="Profile zapisują się online, więc twój postęp jest na każdym urządzeniu: na drugim wystarczy wybrać swój profil z listy. Profile nie mają haseł i każdy z linkiem widzi listę imion, więc lepiej użyj ksywki.";
+    if(added && !pick_.hidden && !pkList.hidden && !pick_.classList.contains("leaving")) renderPicker(true);
+  }catch(e){
+    if(!isOffline(e)) Sync.reach=false;
+    note.textContent=isOffline(e)?"Brak internetu: widać tylko profile z tego urządzenia. Wyniki wyślą się, gdy połączenie wróci."
+      :"Baza profili online jest teraz niedostępna, więc profile i wyniki zapisują się tylko na tym urządzeniu.";
+  }
+}
+// Stare profile z losowym id dostają id z imienia, żeby to samo imię na innym urządzeniu trafiało w ten sam profil
+(function migrate(){
+  const l=Prof.list(); let ch=false;
+  l.forEach(p=>{ const nid=slug(p.name); if(p.id===nid || l.some(x=>x!==p && x.id===nid)) return;
+    try{ Object.keys(localStorage).filter(k=>k.startsWith("kn:p:"+p.id+":")).forEach(k=>{ localStorage.setItem("kn:p:"+nid+k.slice(("kn:p:"+p.id).length),localStorage.getItem(k)); localStorage.removeItem(k); }); }catch(e){}
+    if(Prof.curId()===p.id) Prof.setCur(nid);
+    p.id=nid; ch=true; });
+  if(ch) Prof.save(l);
+})();
+window.addEventListener("online",()=>{ if(Prof.cur()) syncNow(); });
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && Prof.cur() && !Sync.busy) syncNow(); });
 
 /* ======================= START ======================= */
 function initExercises(){
@@ -1768,7 +1903,8 @@ route();
 // „Kto się uczy?” na starcie: przy pierwszej wizycie i w każdej nowej sesji, jeśli są profile
 (function(){
   let picked=false; try{ picked=!!sessionStorage.getItem("kn:picked"); }catch(e){}
-  if(!picked && (Prof.list().length || !LS.get("kn:seen"))) openPicker();
+  if(!picked) openPicker();
+  else if(Prof.cur()) syncNow();
 })();
 
 // klawiatura umlautów: pokazuje się przy wpisywaniu
