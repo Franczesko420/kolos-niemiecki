@@ -3,193 +3,295 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kolos z niemieckiego</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0e0e13">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<title>Kolos z niemieckiego</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a993f5'/%3E%3Cpath d='M9 9.5A2.5 2.5 0 0111.5 7H23v15H11.5A2.5 2.5 0 009 24.5z' fill='none' stroke='%2316112a' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Ten sam wygląd co „Kolos z czasów”: ciemne szkło, jeden fioletowy akcent, czcionka Geist. */
+/* Ciemny motyw w stylu Apple: czarne tło, karty #1c1c1e, cienkie separatory, przyciski-pigułki, fioletowy akcent jak w „Kolosie z czasów”. */
 :root{
-  --surface:#0e0e13; --surface-raised:#18181f; --surface-sunk:#121218;
-  --glass:rgba(255,255,255,.06); --glass-line:rgba(255,255,255,.12); --line-strong:#747382;
-  --ink:#ededf2; --ink-muted:#9d9caa; --accent:#a993f5; --on-accent:#16112a; --accent-soft:rgba(169,147,245,.18);
-  --ok:#7ed6a5; --ok-soft:rgba(126,214,165,.14); --bad:#f4978e; --bad-soft:rgba(244,151,142,.14);
-  --warn:#f0c674; --warn-soft:rgba(240,198,116,.14);
-  --font:"Geist","SF Pro Display",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"Geist Mono","SF Mono",ui-monospace,Consolas,monospace;
-  --s1:8px; --s2:16px; --s3:24px; --s4:48px; --r1:8px; --r2:14px; --r3:24px;
-  --shadow:0 8px 32px rgba(0,0,0,.45); --blur:24px; --bar-h:64px;
+  --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --card3:#3a3a3c;
+  --sep:rgba(84,84,88,.6); --sep-soft:rgba(84,84,88,.35);
+  --ink:#f5f5f7; --ink2:rgba(235,235,245,.64); --ink3:rgba(235,235,245,.38);
+  --accent:#a993f5; --accent-ink:#16112a; --accent-soft:rgba(169,147,245,.16);
+  --ok:#30d158; --ok-soft:rgba(48,209,88,.15); --bad:#ff6961; --bad-soft:rgba(255,105,97,.15);
+  --warn:#ffb340; --warn-soft:rgba(255,179,64,.14); --blue:#64d2ff;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --r1:10px; --r2:14px; --r3:20px; --nav-h:52px;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:calc(var(--bar-h) + 16px)}
-body{margin:0; background:var(--surface); color:var(--ink); font:400 16px/24px var(--font);
-  -webkit-font-smoothing:antialiased; min-height:100vh; padding-bottom:72px}
-.bg{position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden}
-.bg span{position:absolute; border-radius:50%; filter:blur(90px); background:var(--accent-soft)}
-.bg span:nth-child(1){width:520px; height:520px; top:-160px; right:-120px}
-.bg span:nth-child(2){width:420px; height:420px; bottom:-180px; left:-140px; opacity:.7}
-a{color:var(--accent); text-underline-offset:3px}
-:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
-h1,h2,h3{text-wrap:balance; margin:0}
-h1{font-size:32px; line-height:38px; font-weight:600; letter-spacing:-.01em}
-h2{font-size:22px; line-height:28px; font-weight:600; margin-bottom:var(--s2)}
-h3{font-size:17px; line-height:24px; font-weight:600; margin:var(--s3) 0 var(--s1)}
-p{margin:8px 0}
-strong,b{font-weight:600}
-ul{margin:6px 0; padding-left:22px}
-
-/* górny pasek */
-.top{position:sticky; top:0; z-index:20; background:rgba(14,14,19,.72);
-  backdrop-filter:blur(var(--blur)) saturate(140%); -webkit-backdrop-filter:blur(var(--blur)) saturate(140%);
-  border-bottom:1px solid var(--glass-line)}
-.top-in{max-width:1120px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:var(--s2)}
-.brand{display:flex; align-items:baseline; gap:10px; text-decoration:none; color:var(--ink); white-space:nowrap}
-.brand b{font-size:17px; letter-spacing:-.01em}
-.brand .count{font-family:var(--mono); font-size:13px; color:var(--ink-muted)}
-.nav{display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; min-width:0; flex:1; justify-content:flex-end}
-.nav::-webkit-scrollbar{display:none}
-.nav a{color:var(--ink-muted); text-decoration:none; padding:6px 12px; border-radius:var(--r1); font-size:14px; line-height:20px; white-space:nowrap}
-.nav a:hover{color:var(--ink); background:var(--glass)}
-.nav a.kolos{color:var(--ink); background:var(--accent-soft)}
-@media (max-width:1000px){
-  .top-in{flex-wrap:wrap; row-gap:6px; padding-block:8px}
-  .nav{flex-basis:100%; justify-content:flex-start; margin-inline:-4px; gap:2px}
-  .nav a{padding:10px 10px}
-  :root{--bar-h:96px}
-}
-
-/* strona */
-main{max-width:1120px; margin:0 auto; padding:var(--s3) 16px var(--s4); display:grid; gap:var(--s3)}
-header{display:grid; gap:var(--s1)}
-header p{color:var(--ink-muted); max-width:75ch; margin:0}
-.label{font-size:12px; line-height:16px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
-section{background:var(--glass); border:1px solid var(--glass-line); box-shadow:var(--shadow);
-  backdrop-filter:blur(var(--blur)) saturate(140%); -webkit-backdrop-filter:blur(var(--blur)) saturate(140%);
-  border-radius:var(--r3); padding:var(--s3); min-width:0}
-h2 .n{font-family:var(--mono); color:var(--accent); margin-right:10px; font-weight:500}
-.wrap{overflow-x:auto; margin:10px 0 16px; border-radius:var(--r2); border:1px solid var(--glass-line); background:var(--surface-raised)}
-table{border-collapse:collapse; width:100%; font-size:15px; line-height:22px}
-th,td{padding:8px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--glass-line)}
-td+td,th+th{border-left:1px solid var(--glass-line)}
-tr:last-child td{border-bottom:none}
-th{background:var(--surface-sunk); color:var(--ink-muted); font-weight:500; font-size:13px; letter-spacing:.04em; text-transform:uppercase}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:calc(var(--nav-h) + 20px); background:var(--bg)}
+body{margin:0; background:var(--bg); color:var(--ink); font:400 17px/1.5 var(--font); letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased; padding-bottom:40px}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline; text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:8px}
+h1,h2,h3,h4{font-family:var(--display); margin:0; text-wrap:balance}
+p{margin:0 0 10px}
+b,strong{font-weight:600}
+ul{margin:6px 0; padding-left:20px} li{margin:3px 0}
+i{font-style:normal; color:var(--blue)}
 .de{font-weight:600}
-.rule,.tip{border-radius:var(--r2); padding:12px 16px; margin:14px 0; font-size:15px; line-height:23px}
-.rule{background:var(--accent-soft); border:1px solid rgba(169,147,245,.35)}
-.tip{background:var(--warn-soft); border:1px solid rgba(240,198,116,.3)}
 b.hl{color:var(--accent)}
-.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:var(--s2); align-items:start}
-@media (max-width:640px){ section{padding:var(--s2)} h1{font-size:26px; line-height:32px} }
+
+/* pasek nawigacji */
+.nav{position:sticky; top:0; z-index:30; height:var(--nav-h); background:rgba(22,22,23,.8);
+  backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid var(--sep-soft)}
+.nav-in{max-width:1080px; height:100%; margin:0 auto; padding:0 20px; display:flex; align-items:center; gap:20px}
+.brand{color:var(--ink); font-weight:600; font-size:15px; white-space:nowrap; display:flex; align-items:center; gap:8px}
+.brand:hover{text-decoration:none}
+.brand .dot{width:10px; height:10px; border-radius:50%; background:var(--accent)}
+.links{display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; flex:1; justify-content:flex-end}
+.links::-webkit-scrollbar{display:none}
+.links a{color:var(--ink2); font-size:13px; padding:6px 10px; border-radius:980px; white-space:nowrap}
+.links a:hover{color:var(--ink); text-decoration:none}
+.links a.on{color:var(--ink); background:var(--card2)}
+.links a.cta{color:var(--accent-ink); background:var(--accent); font-weight:600; margin-left:6px}
+@media (max-width:1000px){ .nav-in{gap:12px; padding:0 12px} .brand span{display:none} .links{justify-content:flex-start} }
+
+/* układ */
+main{max-width:1080px; margin:0 auto; padding:0 20px}
+.hero{padding:72px 0 40px; text-align:center}
+.eyebrow{font-size:14px; font-weight:600; color:var(--accent); margin-bottom:10px}
+.hero h1{font-size:clamp(40px,7vw,64px); line-height:1.05; font-weight:700; letter-spacing:-.035em}
+.hero .sub{font-size:clamp(19px,2.4vw,24px); line-height:1.35; color:var(--ink2); max-width:720px; margin:18px auto 0; font-weight:500; letter-spacing:-.015em}
+.hero .actions{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:28px}
+section.part{padding:56px 0 24px; border-top:1px solid var(--sep-soft)}
+.sec-head{margin-bottom:24px}
+.sec-head .eyebrow{margin-bottom:6px}
+.sec-head h2{font-size:clamp(30px,4.6vw,44px); line-height:1.1; font-weight:700; letter-spacing:-.03em}
+.sec-head .lead{font-size:19px; line-height:1.45; color:var(--ink2); margin-top:12px; max-width:760px}
+h3{font-size:22px; line-height:1.25; font-weight:700; letter-spacing:-.02em; margin:34px 0 12px}
+h3.ex-title{display:flex; align-items:center; gap:10px; margin-top:44px}
+h3.ex-title::before{content:"Ćwiczenia"; font:600 12px/1 var(--font); letter-spacing:.02em; text-transform:uppercase; color:var(--accent-ink); background:var(--accent); padding:5px 9px; border-radius:980px}
+.muted{color:var(--ink2)}
+.small{font-size:14px; line-height:1.45}
+
+/* karty i tabele */
+.card{background:var(--card); border-radius:var(--r3); padding:20px 22px; margin:14px 0}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:14px; align-items:start; margin:14px 0}
+.grid2 > .card,.grid2 > .tbl,.grid2 > div > .note:first-child{margin-top:0}
+.grid2 > .card,.grid2 > .tbl{margin:0}
+.tbl{background:var(--card); border-radius:var(--r3); overflow-x:auto; margin:14px 0}
+table{border-collapse:collapse; width:100%; font-size:15px; line-height:1.45}
+th,td{padding:11px 16px; text-align:left; vertical-align:top}
+th{font-size:12px; font-weight:600; color:var(--ink3); text-transform:uppercase; letter-spacing:.04em; padding-top:14px; padding-bottom:8px}
+td{border-top:1px solid var(--sep-soft); color:var(--ink)}
+td:first-child{color:var(--ink2)}
+td.de{color:var(--ink)}
+
+/* notki */
+.note{background:var(--card); border-radius:var(--r2); padding:16px 18px; margin:14px 0; font-size:16px; line-height:1.5}
+.note::before{display:block; font:600 12px/1 var(--font); text-transform:uppercase; letter-spacing:.05em; margin-bottom:9px}
+.note.rule::before{content:"Zasada"; color:var(--accent)}
+.note.warn::before{content:"Pułapka"; color:var(--warn)}
+.note.tipp::before{content:"Wskazówka"; color:var(--blue)}
+.note.rule{box-shadow:inset 3px 0 0 var(--accent)}
+.note.warn{box-shadow:inset 3px 0 0 var(--warn)}
+.note.tipp{box-shadow:inset 3px 0 0 var(--blue)}
+.note ul{margin-bottom:0}
+
+/* przegląd */
+.tiles{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr)); gap:12px; margin:18px 0}
+.tile{background:var(--card); border-radius:var(--r3); padding:18px; color:var(--ink); display:flex; flex-direction:column; gap:6px; transition:background .15s}
+.tile:hover{background:var(--card2); text-decoration:none}
+.tile .n{font:600 13px var(--font); color:var(--accent)}
+.tile b{font-size:17px; letter-spacing:-.015em}
+.tile span.d{font-size:14px; color:var(--ink2); line-height:1.4}
+.tile .st{margin-top:auto; padding-top:8px; font-size:13px; color:var(--ink3)}
+.tile .st.good{color:var(--ok)}
+.pts{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:14px 0}
+.pt{background:var(--card); border-radius:var(--r3); padding:18px; text-align:center}
+.pt .v{font:700 34px/1.1 var(--display); letter-spacing:-.03em}
+.pt .l{font-size:15px; font-weight:600; margin-top:4px}
+.pt .s{font-size:13px; color:var(--ink3)}
+@media (max-width:560px){ .pts{grid-template-columns:1fr} }
+.steps{counter-reset:s; list-style:none; padding:0; margin:14px 0; display:grid; gap:10px}
+.steps li{background:var(--card); border-radius:var(--r2); padding:14px 16px 14px 56px; position:relative; margin:0}
+.steps li::before{counter-increment:s; content:counter(s); position:absolute; left:16px; top:13px; width:26px; height:26px; border-radius:50%;
+  background:var(--accent-soft); color:var(--accent); font:600 14px/26px var(--font); text-align:center}
+
+/* przyciski */
+.btn{font:500 15px/1 var(--font); letter-spacing:-.01em; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:980px; padding:11px 20px; min-height:40px; cursor:pointer; background:var(--card2); color:var(--ink); text-decoration:none}
+.btn:hover{background:var(--card3); text-decoration:none}
+.btn.primary{background:var(--accent); color:var(--accent-ink); font-weight:600}
+.btn.primary:hover{filter:brightness(1.08); background:var(--accent)}
+.btn.plain{background:none; color:var(--accent); padding-inline:10px}
+.btn.plain:hover{text-decoration:underline}
 
 /* ćwiczenia */
-.ex{background:var(--surface-raised); border:1px solid var(--glass-line); border-radius:var(--r2); padding:var(--s2); margin:var(--s2) 0 var(--s3)}
-.ex h4{margin:0; font-size:17px; line-height:24px; font-weight:600}
-.ex .instr{color:var(--ink-muted); font-size:14px; line-height:20px; margin:4px 0 12px}
-.item{padding:10px 0; border-bottom:1px solid var(--glass-line); display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 6px}
-.item:last-of-type{border-bottom:none}
-.item .num{font-family:var(--mono); color:var(--ink-muted); min-width:28px; font-size:13px}
-.item .tag{display:inline-block; background:var(--accent-soft); border-radius:var(--r1); padding:1px 8px; font-size:11px; line-height:18px; font-weight:500; letter-spacing:.04em; text-transform:uppercase; margin-right:6px}
-.item .q{flex:1 1 auto}
-.item.full .q{flex-basis:calc(100% - 40px)}
-input.g{font:inherit; color:var(--ink); background:var(--surface-sunk); border:1px solid var(--glass-line); border-bottom:2px solid var(--line-strong);
-  border-radius:var(--r1); padding:3px 8px; margin:2px; min-width:60px}
-input.g:focus{outline:2px solid var(--accent); outline-offset:1px}
-input.g.wide{width:100%; margin-left:34px; max-width:560px; padding:7px 10px}
+.ex{background:var(--card); border-radius:var(--r3); margin:14px 0 22px; overflow:hidden}
+.ex-head{padding:18px 20px 12px}
+.ex-head h4{font-size:18px; font-weight:600; letter-spacing:-.015em}
+.ex-head .instr{color:var(--ink2); font-size:14px; line-height:1.45; margin-top:4px}
+.item{padding:12px 20px 12px 0; margin-left:20px; border-top:1px solid var(--sep-soft); display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 8px; font-size:16px}
+.item .num{font:500 13px var(--font); color:var(--ink3); min-width:22px; font-variant-numeric:tabular-nums}
+.item .tag{display:inline-block; font:600 11px/1 var(--font); text-transform:uppercase; letter-spacing:.04em; color:var(--accent); background:var(--accent-soft); border-radius:980px; padding:4px 8px; margin-right:8px; vertical-align:2px}
+.item .q{flex:1 1 auto; line-height:2}
+.item.full .q{flex-basis:calc(100% - 40px); line-height:1.5}
+.item u{text-decoration-color:var(--accent); text-decoration-thickness:2px; text-underline-offset:4px}
+input.g{font:inherit; font-size:16px; color:var(--ink); background:var(--card2); border:1px solid transparent; border-radius:8px;
+  padding:4px 9px; margin:0 2px; min-width:56px; max-width:calc(100% - 8px); -webkit-appearance:none; transition:background .15s,border-color .15s}
+input.g::placeholder{color:var(--ink3)}
+input.g:focus{outline:none; border-color:var(--accent); background:var(--card3)}
+input.g.wide{width:calc(100% - 30px); margin-left:30px; max-width:600px; padding:9px 12px}
 input.ok{border-color:var(--ok); background:var(--ok-soft)}
 input.bad{border-color:var(--bad); background:var(--bad-soft)}
 input.almost{border-color:var(--warn); background:var(--warn-soft)}
-.fb{font-size:14px; line-height:20px; flex-basis:100%; padding-left:34px; color:var(--ink-muted)}
+.fb{font-size:14px; line-height:1.4; flex-basis:100%; padding-left:30px; color:var(--ink3)}
 .fb:empty{display:none}
 .fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)} .fb.almost{color:var(--warn)}
 .opts{display:inline-flex; flex-wrap:wrap; gap:6px}
-.opts button{font:inherit; font-size:14px; line-height:20px; padding:5px 12px; min-height:32px; border-radius:var(--r1); border:1px solid var(--glass-line);
-  background:var(--surface-sunk); color:var(--ink); cursor:pointer}
-.opts button:hover{border-color:var(--accent)}
+.opts button{font:500 15px/1 var(--font); padding:8px 14px; border-radius:980px; border:1px solid transparent; background:var(--card2); color:var(--ink); cursor:pointer}
+.opts button:hover{background:var(--card3)}
 .opts button:disabled{cursor:default}
-.opts button.ok{background:var(--ok-soft); border-color:var(--ok); color:var(--ok); font-weight:600}
-.opts button.bad{background:var(--bad-soft); border-color:var(--bad); color:var(--bad); text-decoration:line-through}
+.opts button.ok{background:var(--ok-soft); border-color:var(--ok); color:var(--ok)}
+.opts button.bad{background:var(--bad-soft); color:var(--bad); text-decoration:line-through}
 .opts button.show{border-color:var(--ok); color:var(--ok); border-style:dashed}
-.ctrl{display:flex; flex-wrap:wrap; gap:var(--s1); align-items:center; margin-top:var(--s2)}
-.ctrl button{font:inherit; display:inline-flex; align-items:center; border:1px solid var(--line-strong); background:transparent; color:var(--ink);
-  border-radius:var(--r2); padding:9px 16px; font-size:15px; line-height:20px; font-weight:500; cursor:pointer; min-height:40px}
-.ctrl button:hover{background:var(--glass)}
-.ctrl button.primary{background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600}
-.ctrl button.primary:hover{filter:brightness(1.08)}
-.ctrl .score{margin-left:auto; font-family:var(--mono); font-size:14px; font-weight:500}
+.ctrl{display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:14px 20px 18px; border-top:1px solid var(--sep-soft); background:rgba(255,255,255,.02)}
+.ctrl .score{margin-left:auto; font-size:15px; font-weight:600; font-variant-numeric:tabular-nums; color:var(--ink2)}
 .score.good{color:var(--ok)} .score.mid{color:var(--warn)} .score.low{color:var(--bad)}
+.qa div{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; padding:11px 0; border-top:1px solid var(--sep-soft)}
+.qa div:first-child{border-top:0; padding-top:0}
+.qa div:last-child{padding-bottom:0}
+.qa .a{color:var(--blue)}
+@media (max-width:560px){ .qa div{grid-template-columns:1fr; gap:2px} }
 
-/* klawiatura umlautów */
-.kbd{position:fixed; bottom:0; left:0; right:0; z-index:20; display:flex; justify-content:center; gap:6px;
-  padding:8px 8px max(8px,env(safe-area-inset-bottom,0px)); background:rgba(14,14,19,.72);
-  backdrop-filter:blur(var(--blur)) saturate(140%); -webkit-backdrop-filter:blur(var(--blur)) saturate(140%); border-top:1px solid var(--glass-line)}
-.kbd span{color:var(--ink-muted); font-size:13px; align-self:center; margin-right:4px}
-.kbd button{font:500 17px var(--font); width:42px; height:38px; border-radius:var(--r1); border:1px solid var(--glass-line);
-  background:var(--glass); color:var(--ink); cursor:pointer}
-.kbd button:hover{background:var(--accent-soft); border-color:var(--accent)}
-.foot{color:var(--ink-muted); font-size:13px; line-height:19px; max-width:1120px; margin:0 auto; padding:0 16px var(--s3)}
+/* klawiatura umlautów: pływająca pigułka, widoczna przy wpisywaniu */
+.kbd{position:fixed; left:50%; bottom:max(16px,env(safe-area-inset-bottom,0px)); transform:translate(-50%,160%); z-index:40;
+  display:flex; gap:4px; padding:6px; border-radius:980px; background:rgba(44,44,46,.85);
+  backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px);
+  box-shadow:0 10px 40px rgba(0,0,0,.6); border:1px solid var(--sep-soft); transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.kbd.show{transform:translate(-50%,0)}
+.kbd button{font:500 18px var(--font); width:42px; height:40px; border:0; border-radius:980px; background:transparent; color:var(--ink); cursor:pointer}
+.kbd button:hover,.kbd button:active{background:var(--card3)}
+footer{max-width:1080px; margin:40px auto 0; padding:22px 20px 60px; border-top:1px solid var(--sep-soft); color:var(--ink3); font-size:13px; line-height:1.5}
+@media (max-width:640px){
+  main{padding:0 16px} .hero{padding:48px 0 28px} section.part{padding-top:40px}
+  .card{padding:16px} th,td{padding:10px 12px} .item{margin-left:14px; padding-right:14px} .ex-head{padding:16px 14px 10px} .ctrl{padding:12px 14px 16px}
+  .kbd button{width:38px}
+}
 @media print{
-  :root{--ink:#111; --ink-muted:#444; --accent:#5b3fc4}
-  body{background:#fff; color:#111; padding:0}
-  .top,.ex,.kbd,.bg,.foot{display:none!important}
-  section{background:none; box-shadow:none; border:none; backdrop-filter:none; padding:0; break-inside:avoid-page}
-  .wrap{background:none} th{background:#eee; color:#333} .rule,.tip{background:#f4f1ff}
+  :root{--bg:#fff; --card:#fff; --ink:#111; --ink2:#333; --ink3:#555; --accent:#5b3fc4; --blue:#0b5394}
+  body{background:#fff; color:#111}
+  .nav,.ex,.ex-title,.kbd,footer,.hero .actions,.tiles{display:none!important}
+  .card,.tbl,.note{border:1px solid #ccc} section.part{break-inside:avoid-page}
 }
 </style>
 </head>
 <body>
 
-<div class="bg" aria-hidden="true"><span></span><span></span></div>
-<div class="top"><div class="top-in">
-<a class="brand" href="#"><b>Kolos z niemieckiego</b><span class="count">A1 · L1–2</span></a>
-<nav class="nav">
-  <a href="#czas">1. Czasowniki</a>
-  <a href="#szyk">2. Pytania i szyk</a>
-  <a href="#rodz">3. Rodzajniki i przeczenia</a>
-  <a href="#pos">4. Zaimki dzierżawcze</a>
-  <a href="#pl">5. Liczba mnoga</a>
-  <a href="#licz">6. Liczby i godziny</a>
-  <a href="#przyim">7. Przyimki i kraje</a>
-  <a href="#zaw">8. Zawody i rodzina</a>
-  <a href="#kolos" class="kolos">🎯 Próbny kolos</a>
-</nav>
+<div class="nav"><div class="nav-in">
+  <a class="brand" href="#top"><b class="dot"></b><span>Kolos z niemieckiego</span></a>
+  <nav class="links">
+    <a href="#zakres">Zakres</a>
+    <a href="#czas">Czasowniki</a>
+    <a href="#szyk">Pytania</a>
+    <a href="#rodz">Rodzajniki</a>
+    <a href="#pos">mein/dein</a>
+    <a href="#pl">L. mnoga</a>
+    <a href="#licz">Liczby i godziny</a>
+    <a href="#przyim">Przyimki</a>
+    <a href="#zaw">Zawody i rodzina</a>
+    <a href="#zwroty">Zwroty</a>
+    <a href="#kolos" class="cta">Próbny kolos</a>
+  </nav>
 </div></div>
 
-<main>
-<header>
-  <span class="label">Motive A1 · Lektion 1–2</span>
-  <h1>Niemiecki A1: kolos z gramatyki</h1>
-  <p>Motive A1, Lektion 1–2. Najpierw krótko teoria, pod nią ćwiczenia ze sprawdzaniem. Na końcu próbny kolos z losowymi zadaniami ze wszystkich działów.</p>
-  <p style="font-size:14px;line-height:21px">Wskazówki: <b>Enter</b> sprawdza zadanie i przechodzi do następnego. Umlauty wpiszesz paskiem na dole. Wielkość liter nie jest liczona jako błąd, ale strona ją podpowiada. „ae” zamiast „ä” albo „ss” zamiast „ß” to „prawie” (na kolosie byłby błąd). Ctrl+P drukuje samą teorię jako ściągę.</p>
-</header>
+<main id="top">
+
+<div class="hero">
+  <div class="eyebrow">Motive A1 · Lektion 1 i 2</div>
+  <h1>Kolos z niemieckiego.</h1>
+  <p class="sub">Cała gramatyka i zwroty z dwóch pierwszych lekcji: krótko po polsku, z ćwiczeniami, które same się sprawdzają.</p>
+  <div class="actions">
+    <a class="btn primary" href="#zakres">Co będzie na kolosie</a>
+    <a class="btn" href="#kolos">Od razu próbny kolos</a>
+  </div>
+</div>
+
+<!-- ============ ZAKRES ============ -->
+<section class="part" id="zakres">
+<div class="sec-head">
+  <div class="eyebrow">Zanim zaczniesz</div>
+  <h2>Co będzie na kolosie</h2>
+  <p class="lead">Od wykładowcy masz dwa oficjalne testy z podręcznika Motive (Lektion 1 i 2) oraz dwie karty ćwiczeń: „Kapitel 1” i „Kapitel 2”. Kolos najpewniej będzie do nich podobny, więc strona obejmuje wszystko, co w nich jest.</p>
+</div>
+
+<h3>Jak jest zbudowany test z Motive</h3>
+<p class="muted">Każdy z dwóch testów ma 50 punktów w trzech częściach. „Kolos z gramatyki” to pewnie głównie pierwsza część. Zwroty (Redemittel) dają jednak w testach najwięcej punktów, więc ich nie pomijaj.</p>
+<div class="pts">
+  <div class="pt"><div class="v">18 pkt</div><div class="l">Grammatik</div><div class="s">odmiana, szyk, rodzajniki, zaimki</div></div>
+  <div class="pt"><div class="v">6,5 pkt</div><div class="l">Wortschatz</div><div class="s">dni, pory dnia, liczby, rodzina</div></div>
+  <div class="pt"><div class="v">25,5 pkt</div><div class="l">Redemittel</div><div class="s">pytania, odpowiedzi, zwroty</div></div>
+</div>
+
+<h3>Typy zadań, które się powtarzają</h3>
+<div class="tbl"><table>
+<tr><th>Zadanie</th><th>Przykład z materiałów</th><th>Dział</th></tr>
+<tr><td>Wpisz formę czasownika</td><td class="de">Wo ___ ihr? (arbeiten) → arbeitet</td><td><a href="#czas">1</a></td></tr>
+<tr><td>Wpisz formę sein / haben</td><td class="de">___ du am Samstag frei? → Hast</td><td><a href="#czas">1</a></td></tr>
+<tr><td>Ułóż pytanie z rozsypanki albo do podkreślonej części</td><td class="de">kommst / woher / du → Woher kommst du?</td><td><a href="#szyk">2</a></td></tr>
+<tr><td>Zacznij zdanie od innego wyrazu</td><td class="de">Comics finde ich toll.</td><td><a href="#szyk">2</a></td></tr>
+<tr><td>Odpowiedz z doch</td><td class="de">Da ist kein Heft. → Doch, da ist ein Heft.</td><td><a href="#szyk">2</a></td></tr>
+<tr><td>der/die/das, ein/eine, kein</td><td class="de">___ Stuhl, ___ Foto, ___ CD</td><td><a href="#rodz">3</a></td></tr>
+<tr><td>Zaprzecz zdanie: kein czy nicht</td><td class="de">Ihr habt frei. → Ihr habt nicht frei.</td><td><a href="#rodz">3</a></td></tr>
+<tr><td>Zaimki dzierżawcze i forma z -s</td><td class="de">Das ist ___ Kamera. · Isabels Familie</td><td><a href="#pos">4</a></td></tr>
+<tr><td>Rodzajnik i liczba mnoga, sortowanie do grup</td><td class="de">das Bild – die Bilder</td><td><a href="#pl">5</a></td></tr>
+<tr><td>Liczby słownie, godziny, lata urodzenia</td><td class="de">81 · 10:30 · Raul – 1987</td><td><a href="#licz">6</a></td></tr>
+<tr><td>Dni tygodnia i pory dnia po kolei</td><td class="de">Montag … Sonntag, Morgen … Nacht</td><td><a href="#licz">6</a></td></tr>
+<tr><td>Przyimki i kraje z rodzajnikiem</td><td class="de">aus ___ Schweiz · ___ 20 Uhr</td><td><a href="#przyim">7</a></td></tr>
+<tr><td>Forma żeńska zawodu, pary w rodzinie</td><td class="de">Koch → Köchin · Bruder und …</td><td><a href="#zaw">8</a></td></tr>
+<tr><td>Dialog z lukami, richtig/falsch, odpowiedzi na pytania</td><td class="de">Tut mir leid = Entschuldigung?</td><td><a href="#zwroty">9</a></td></tr>
+</table></div>
+<div class="note warn">Pisownia się liczy: <b>umlauty</b> (ä, ö, ü), <b>ß</b> i <b>wielka litera każdego rzeczownika</b> (das Buch, die Frau). Strona ci to podpowie, ale na kolosie nikt nie podpowie.</div>
+
+<h3>Plan nauki</h3>
+<ol class="steps">
+  <li><b>Przeczytaj teorię</b> w działach 1–9. Każdy dział zaczyna się od tego, co trzeba umieć.</li>
+  <li><b>Zrób ćwiczenia</b> pod teorią. Enter sprawdza zadanie i przenosi do następnego.</li>
+  <li><b>Napisz <a href="#kolos">próbny kolos</a></b>: 30 losowych zadań ze wszystkich działów.</li>
+  <li><b>Wróć do najsłabszych działów.</b> Kafelki poniżej pokazują, gdzie masz już co najmniej 80%.</li>
+</ol>
+
+<h3>Działy</h3>
+<div class="tiles" id="tiles"></div>
+</section>
 
 <!-- ============ 1 ============ -->
-<section id="czas">
-<h2><span class="n">1.</span>Czasowniki w czasie teraźniejszym (Präsens)</h2>
+<section class="part" id="czas" data-title="Czasowniki" data-desc="Odmiana, sein, haben, prośba z Sie">
+<div class="sec-head">
+  <div class="eyebrow">Dział 1</div>
+  <h2>Czasowniki w czasie teraźniejszym</h2>
+  <p class="lead">Musisz umieć odmienić czasownik przez wszystkie osoby, znać na pamięć <b>sein</b> i <b>haben</b> i pamiętać o kilku pułapkach z końcówkami.</p>
+</div>
 <p>Bierzesz temat czasownika (bezokolicznik bez <b>-en</b>) i dodajesz końcówkę:</p>
-<div class="wrap"><table>
-<tr><th>osoba</th><th>końcówka</th><th>kommen</th><th>wohnen</th><th>arbeiten (-t)</th><th>heißen (-ß)</th></tr>
-<tr><td>ich</td><td>-e</td><td>komm<b class="hl">e</b></td><td>wohn<b class="hl">e</b></td><td>arbeit<b class="hl">e</b></td><td>heiß<b class="hl">e</b></td></tr>
-<tr><td>du</td><td>-st</td><td>komm<b class="hl">st</b></td><td>wohn<b class="hl">st</b></td><td>arbeit<b class="hl">est</b></td><td>heiß<b class="hl">t</b></td></tr>
-<tr><td>er / sie / es</td><td>-t</td><td>komm<b class="hl">t</b></td><td>wohn<b class="hl">t</b></td><td>arbeit<b class="hl">et</b></td><td>heiß<b class="hl">t</b></td></tr>
-<tr><td>wir</td><td>-en</td><td>komm<b class="hl">en</b></td><td>wohn<b class="hl">en</b></td><td>arbeit<b class="hl">en</b></td><td>heiß<b class="hl">en</b></td></tr>
-<tr><td>ihr</td><td>-t</td><td>komm<b class="hl">t</b></td><td>wohn<b class="hl">t</b></td><td>arbeit<b class="hl">et</b></td><td>heiß<b class="hl">t</b></td></tr>
-<tr><td>sie / Sie</td><td>-en</td><td>komm<b class="hl">en</b></td><td>wohn<b class="hl">en</b></td><td>arbeit<b class="hl">en</b></td><td>heiß<b class="hl">en</b></td></tr>
+<div class="tbl"><table>
+<tr><th>Osoba</th><th>Końcówka</th><th>kommen</th><th>wohnen</th><th>arbeiten</th><th>heißen</th></tr>
+<tr><td>ich</td><td>-e</td><td class="de">komm<b class="hl">e</b></td><td class="de">wohn<b class="hl">e</b></td><td class="de">arbeit<b class="hl">e</b></td><td class="de">heiß<b class="hl">e</b></td></tr>
+<tr><td>du</td><td>-st</td><td class="de">komm<b class="hl">st</b></td><td class="de">wohn<b class="hl">st</b></td><td class="de">arbeit<b class="hl">est</b></td><td class="de">heiß<b class="hl">t</b></td></tr>
+<tr><td>er / sie / es</td><td>-t</td><td class="de">komm<b class="hl">t</b></td><td class="de">wohn<b class="hl">t</b></td><td class="de">arbeit<b class="hl">et</b></td><td class="de">heiß<b class="hl">t</b></td></tr>
+<tr><td>wir</td><td>-en</td><td class="de">komm<b class="hl">en</b></td><td class="de">wohn<b class="hl">en</b></td><td class="de">arbeit<b class="hl">en</b></td><td class="de">heiß<b class="hl">en</b></td></tr>
+<tr><td>ihr</td><td>-t</td><td class="de">komm<b class="hl">t</b></td><td class="de">wohn<b class="hl">t</b></td><td class="de">arbeit<b class="hl">et</b></td><td class="de">heiß<b class="hl">t</b></td></tr>
+<tr><td>sie / Sie</td><td>-en</td><td class="de">komm<b class="hl">en</b></td><td class="de">wohn<b class="hl">en</b></td><td class="de">arbeit<b class="hl">en</b></td><td class="de">heiß<b class="hl">en</b></td></tr>
 </table></div>
-<div class="rule"><b>Pułapki:</b>
-<ul>
-<li>Temat kończy się na <b>-t / -d</b> (arbeiten, finden): wstawiasz <b>e</b>: du arbeit<b>e</b>st, er find<b>e</b>t, ihr arbeit<b>e</b>t.</li>
-<li>Temat kończy się na <b>-s / -ß / -z</b> (heißen, tanzen): przy <i>du</i> samo <b>-t</b>: du heißt, du tanzt (nie „heißst”).</li>
-<li><b>-ern</b> (wandern): wir/sie wander<b>n</b>, ich wand(e)re.</li>
+<div class="note warn"><ul>
+<li>Temat na <b>-t / -d</b> (arbeiten, finden): dochodzi <b>e</b>: du arbeit<b>e</b>st, er find<b>e</b>t, ihr arbeit<b>e</b>t.</li>
+<li>Temat na <b>-s / -ß / -z</b> (heißen, tanzen): przy <i>du</i> samo <b>-t</b>: du heißt, du tanzt (nie „heißst”).</li>
+<li><b>wandern</b>: ich wand<b>ere</b>, wir/sie wander<b>n</b>.</li>
 <li><b>sprechen</b> zmienia e→i przy du/er: du spr<b>i</b>chst, er spr<b>i</b>cht.</li>
-<li><b>Sie</b> z wielkiej litery = forma grzecznościowa (Pan/Pani). Odmienia się jak <i>sie</i> (oni): <i>Kommen Sie aus Polen?</i></li>
-<li>Pamiętaj: <b>er/sie/es</b> i <b>ihr</b> mają tę samą końcówkę <b>-t</b>.</li>
+<li><b>er/sie/es</b> i <b>ihr</b> mają tę samą końcówkę <b>-t</b>: er kommt, ihr kommt.</li>
 </ul></div>
 
-<h3>sein (być) i haben (mieć): nieregularne, trzeba umieć na pamięć</h3>
-<div class="wrap"><table>
-<tr><th></th><th>sein</th><th>haben</th></tr>
+<div class="grid2">
+<div class="tbl"><table>
+<tr><th></th><th>sein (być)</th><th>haben (mieć)</th></tr>
 <tr><td>ich</td><td class="de">bin</td><td class="de">habe</td></tr>
 <tr><td>du</td><td class="de">bist</td><td class="de">hast</td></tr>
 <tr><td>er / sie / es</td><td class="de">ist</td><td class="de">hat</td></tr>
@@ -197,101 +299,106 @@ input.almost{border-color:var(--warn); background:var(--warn-soft)}
 <tr><td>ihr</td><td class="de">seid</td><td class="de">habt</td></tr>
 <tr><td>sie / Sie</td><td class="de">sind</td><td class="de">haben</td></tr>
 </table></div>
-<div class="tip"><b>frei haben</b> = mieć wolne: <i>Hast du am Samstag frei? – Nein, am Samstag habe ich nicht frei.</i></div>
+<div>
+<div class="note rule"><b>Sie</b> z wielkiej litery to forma grzecznościowa (Pan/Pani/Państwo). Odmienia się jak <b>sie</b> (oni): <i>Kommen Sie aus Polen, Herr Nowak?</i></div>
+<div class="note rule"><b>Prośba do Pana/Pani</b>: czasownik na początku + <b>Sie</b>.<br><i>Buchstabieren Sie bitte!</i> · <i>Sprechen Sie bitte langsam!</i></div>
+<div class="note tipp"><b>frei haben</b> = mieć wolne: <i>Hast du am Samstag frei? – Nein, am Samstag habe ich nicht frei.</i></div>
+</div>
+</div>
 
+<h3 class="ex-title">Sprawdź się</h3>
 <div class="ex" data-ex="verbs"></div>
 <div class="ex" data-ex="seinhaben"></div>
 </section>
 
 <!-- ============ 2 ============ -->
-<section id="szyk">
-<h2><span class="n">2.</span>Szyk zdania i pytania</h2>
-<div class="rule"><b>Zdanie oznajmujące: czasownik zawsze na 2. miejscu.</b> Jeśli zaczynasz od czegoś innego niż podmiot, podmiot przechodzi <b>za</b> czasownik (inwersja):
-<ul>
-<li><i>Ich <b>finde</b> Comics toll.</i> → <i>Comics <b>finde</b> ich toll.</i></li>
-<li><i>Ich <b>habe</b> am Montag frei.</i> → <i>Am Montag <b>habe</b> ich frei.</i></li>
-</ul></div>
+<section class="part" id="szyk" data-title="Pytania i szyk" data-desc="W-Fragen, tak/nie, inwersja, doch">
+<div class="sec-head">
+  <div class="eyebrow">Dział 2</div>
+  <h2>Pytania i szyk zdania</h2>
+  <p class="lead">Musisz umieć ułożyć pytanie z rozsypanki, zapytać o podkreśloną część zdania i wiedzieć, gdzie stoi czasownik.</p>
+</div>
+<div class="note rule"><b>W zdaniu oznajmującym czasownik zawsze stoi na 2. miejscu.</b> Jeśli zaczynasz od czegoś innego niż podmiot, podmiot przechodzi za czasownik:
+<ul><li><i>Ich <b>finde</b> Comics toll.</i> → <i>Comics <b>finde</b> ich toll.</i></li>
+<li><i>Ich <b>habe</b> am Montag frei.</i> → <i>Am Montag <b>habe</b> ich frei.</i></li></ul></div>
 
-<h3>Pytania z zaimkiem pytającym (W-Fragen): W-słowo + czasownik + podmiot</h3>
-<div class="wrap"><table>
-<tr><th>słowo</th><th>znaczenie</th><th>przykład</th></tr>
+<h3>Pytania ze słowem pytającym: W-słowo + czasownik + podmiot</h3>
+<div class="tbl"><table>
+<tr><th>Słowo</th><th>Znaczenie</th><th>Przykład</th></tr>
 <tr><td class="de">Wer?</td><td>kto?</td><td>Wer ist das? – Das ist Hans.</td></tr>
-<tr><td class="de">Was?</td><td>co?</td><td>Was ist das? – Das ist ein Buch. / Was sind Sie von Beruf?</td></tr>
-<tr><td class="de">Wie?</td><td>jak?</td><td>Wie heißt du? / Wie ist die Telefonnummer? / Wie findest du …?</td></tr>
+<tr><td class="de">Was?</td><td>co?</td><td>Was ist das? – Das ist ein Buch. · Was sind Sie von Beruf?</td></tr>
+<tr><td class="de">Wie?</td><td>jak?</td><td>Wie heißt du? · Wie ist die Telefonnummer? · Wie findest du …?</td></tr>
 <tr><td class="de">Wo?</td><td>gdzie?</td><td>Wo wohnst du? – In Krakau.</td></tr>
 <tr><td class="de">Woher?</td><td>skąd?</td><td>Woher kommst du? – Aus Polen.</td></tr>
-<tr><td class="de">Wann?</td><td>kiedy?</td><td>Wann kommt Martin? – Morgen / Am Montag / Um 8 Uhr.</td></tr>
+<tr><td class="de">Wann?</td><td>kiedy?</td><td>Wann kommt Martin? – Morgen. / Am Montag. / Um 8 Uhr.</td></tr>
 <tr><td class="de">Wie alt?</td><td>ile lat?</td><td>Wie alt bist du? – Ich bin 22 (Jahre alt).</td></tr>
-<tr><td class="de">Wie viele?</td><td>ile? (policzalne)</td><td>Wie viele Geschwister hast du?</td></tr>
-<tr><td class="de">Wie spät ist es? / Wie viel Uhr ist es?</td><td>która godzina?</td><td>Es ist halb neun.</td></tr>
+<tr><td class="de">Wie viele?</td><td>ile?</td><td>Wie viele Geschwister hast du? – Zwei.</td></tr>
+<tr><td class="de">Wie spät ist es?</td><td>która godzina?</td><td>Es ist halb neun. (też: Wie viel Uhr ist es?)</td></tr>
 </table></div>
-<div class="tip"><b>Telefonnummer:</b> pytasz <b>Wie</b> ist die Telefonnummer? (nie „Was”). <b>Zawód:</b> <b>Was</b> sind Sie von Beruf?</div>
+<div class="note warn">Numer telefonu: <b>Wie</b> ist die Telefonnummer? (nie „Was”). Zawód: <b>Was</b> sind Sie von Beruf?</div>
 
 <h3>Pytania tak/nie: czasownik na 1. miejscu</h3>
 <p><i><b>Kommst</b> du aus Polen?</i> · <i><b>Ist</b> der Stuhl noch frei?</i> · <i><b>Sprichst</b> du Englisch?</i></p>
-<div class="rule"><b>Ja / Nein / Doch</b>
-<ul>
-<li>Pytanie twierdzące: odpowiadasz <b>Ja</b> albo <b>Nein</b>.</li>
-<li>Pytanie albo zdanie z przeczeniem (<i>nicht / kein</i>), z którym się NIE zgadzasz: <b>Doch</b>!<br>
-<i>Das ist nicht Frau Berger. – <b>Doch</b>, das ist Frau Berger.</i><br>
-<i>Da ist kein Heft. – <b>Doch</b>, da ist ein Heft.</i></li>
-</ul></div>
+<div class="note rule"><b>Ja, Nein czy Doch?</b>
+<ul><li>Pytanie bez przeczenia: odpowiadasz <b>Ja</b> albo <b>Nein</b>.</li>
+<li>Pytanie albo zdanie z <i>nicht / kein</i>, z którym się nie zgadzasz: <b>Doch</b>.<br><i>Das ist nicht Frau Berger. – Doch, das ist Frau Berger.</i></li></ul></div>
 
-<h3>Przydatne zwroty z Lektion 2</h3>
-<ul>
-<li><i>Ich spiele <b>gern</b> Tennis.</i> = lubię grać w tenisa (gern stoi po czasowniku).</li>
-<li><i>Wie <b>findest</b> du Berlin? – Ich finde Berlin <b>toll / schön / interessant / langweilig / schrecklich</b>.</i></li>
-<li><i><b>Lieblings</b>-</i> + rzeczownik = ulubiony: <i>mein Lieblingsfilm, meine Lieblingsstadt</i> (rodzaj jak w drugim wyrazie).</li>
-<li><i>Ich arbeite <b>als</b> Arzt.</i> = Pracuję jako lekarz. · <i>Ich bin Arzt <b>von Beruf</b>.</i></li>
-</ul>
-
+<h3 class="ex-title">Sprawdź się</h3>
 <div class="ex" data-ex="qwords"></div>
+<div class="ex" data-ex="scramble"></div>
 <div class="ex" data-ex="questions"></div>
 <div class="ex" data-ex="wordorder"></div>
 <div class="ex" data-ex="doch"></div>
 </section>
 
 <!-- ============ 3 ============ -->
-<section id="rodz">
-<h2><span class="n">3.</span>Rodzajniki, kein i nicht</h2>
-<div class="wrap"><table>
-<tr><th></th><th>męski (m)</th><th>żeński (f)</th><th>nijaki (n)</th><th>l. mnoga</th></tr>
+<section class="part" id="rodz" data-title="Rodzajniki" data-desc="der/die/das, ein/eine, kein czy nicht">
+<div class="sec-head">
+  <div class="eyebrow">Dział 3</div>
+  <h2>Rodzajniki, kein i nicht</h2>
+  <p class="lead">Musisz znać rodzaj słówek z lekcji, wiedzieć, kiedy pisać <b>ein</b>, a kiedy <b>der</b>, i umieć zaprzeczyć zdanie przez <b>kein</b> albo <b>nicht</b>.</p>
+</div>
+<div class="tbl"><table>
+<tr><th></th><th>męski</th><th>żeński</th><th>nijaki</th><th>l. mnoga</th></tr>
 <tr><td>określony („ten”)</td><td class="de">der</td><td class="de">die</td><td class="de">das</td><td class="de">die</td></tr>
 <tr><td>nieokreślony („jakiś”)</td><td class="de">ein</td><td class="de">eine</td><td class="de">ein</td><td>–</td></tr>
 <tr><td>przeczenie („żaden”)</td><td class="de">kein</td><td class="de">keine</td><td class="de">kein</td><td class="de">keine</td></tr>
 </table></div>
-<div class="rule"><b>ein czy der?</b> Rzecz nowa, wspomniana pierwszy raz: <b>ein/eine</b>. Rzecz już znana: <b>der/die/das</b>.<br>
-<i>Das ist <b>ein</b> Buch. <b>Das</b> Buch kostet 5 €.</i> · <i>Das ist <b>eine</b> Pizza. <b>Die</b> Pizza kostet 3 €.</i></div>
-<div class="tip"><b>Jak zgadywać rodzaj:</b>
-<ul>
-<li><b>der</b>: dni tygodnia i pory dnia (der Montag, der Abend, <i>ale</i> die Nacht), mężczyźni (der Herr, der Bruder), często <b>-er</b> (der Computer, der Kugelschreiber)</li>
-<li><b>die</b>: większość na <b>-e</b> (die Lampe, die Frage, die Familie), <b>-ung, -heit, -keit, -ion, -in</b>, kobiety</li>
-<li><b>das</b>: <b>-chen, -lein</b>, <b>-um</b> (das Museum), wiele krótkich słów zapożyczonych (das Foto, das Taxi, das Handy, das Hotel)</li>
-<li>Do zapamiętania z materiałów: <b>der</b> Stuhl, Bus, Kaffee, Vorname, Wochentag, Hamburger, Bleistift · <b>die</b> Polizei, CD, Uhr, Zahl · <b>das</b> Papier, Bild, Beispiel, Heft, Fenster, Wort, Buch</li>
-</ul></div>
+<div class="note rule">Rzecz wspomniana pierwszy raz: <b>ein / eine</b>. Ta sama rzecz później: <b>der / die / das</b>.<br><i>Das ist <b>ein</b> Buch. <b>Das</b> Buch kostet 5 €.</i></div>
+<div class="grid2">
+<div class="card"><b>Jak zgadywać rodzaj</b><ul class="small">
+<li><b>der</b>: dni i pory dnia (der Montag, der Abend, <i>ale</i> die Nacht), mężczyźni, często <b>-er</b> (der Computer)</li>
+<li><b>die</b>: większość na <b>-e</b> (die Lampe, die Frage), na <b>-ung, -heit, -keit, -ion, -in</b></li>
+<li><b>das</b>: <b>-chen, -um</b> (das Museum), krótkie zapożyczenia (das Foto, das Taxi, das Handy, das Hotel, das WC)</li></ul></div>
+<div class="card"><b>Z materiałów, do zapamiętania</b><ul class="small">
+<li><b>der</b>: Stuhl, Bus, Kaffee, Herr, Vorname, Wochentag, Hamburger, Bleistift, Kugelschreiber</li>
+<li><b>die</b>: Polizei, CD, Uhr, Zahl, Lampe, Gitarre, Pizza, Telefonnummer</li>
+<li><b>das</b>: Papier, Bild, Beispiel, Heft, Fenster, Wort, Buch, Foto, Taxi, Museum, Hotel</li></ul></div>
+</div>
 
-<h3>nicht czy kein?</h3>
-<div class="wrap"><table>
-<tr><th>kein / keine</th><th>nicht</th></tr>
-<tr><td>neguje <b>rzeczownik</b> z <i>ein/eine</i> albo bez rodzajnika<br>
-<i>Da ist <s>eine</s> → <b>keine</b> Lampe.</i><br><i>Ich habe <b>keine</b> Kinder.</i></td>
-<td>neguje <b>czasownik, przymiotnik, imię, rzeczownik z der/die/das</b>, określenie czasu<br>
-<i>Roman kommt <b>nicht</b>.</i> · <i>Das Fenster ist <b>nicht</b> groß.</i><br>
-<i>Das ist <b>nicht</b> Frau Berger.</i> · <i>Ihr habt <b>nicht</b> frei.</i></td></tr>
-</table></div>
-<div class="tip"><b>Gdzie stawiać nicht?</b> Całe zdanie: <b>na końcu</b> (<i>Martina kommt am Montag <b>nicht</b>.</i>). Przed przymiotnikiem, imieniem albo <i>frei</i>: <b>przed nim</b> (<i>nicht groß, nicht Frau Berger, nicht frei</i>).</div>
+<h3>kein czy nicht?</h3>
+<div class="grid2">
+<div class="card"><b>kein / keine</b>: przy rzeczowniku z <i>ein/eine</i> albo bez rodzajnika<p class="small" style="margin:8px 0 0"><i>Da ist eine Lampe.</i> → <i>Da ist <b>keine</b> Lampe.</i><br><i>Ich habe Kinder.</i> → <i>Ich habe <b>keine</b> Kinder.</i></p></div>
+<div class="card"><b>nicht</b>: przy czasowniku, przymiotniku, imieniu, rzeczowniku z <i>der/die/das</i> i przy <i>frei</i><p class="small" style="margin:8px 0 0"><i>Roman kommt <b>nicht</b>.</i> · <i>Das Fenster ist <b>nicht</b> groß.</i><br><i>Das ist <b>nicht</b> Frau Berger.</i> · <i>Ihr habt <b>nicht</b> frei.</i></p></div>
+</div>
+<div class="note tipp">Gdzie postawić <b>nicht</b>: gdy przeczysz całe zdanie, na końcu (<i>Martina kommt am Montag <b>nicht</b>.</i>). Przed przymiotnikiem, imieniem albo <i>frei</i> stawiasz je tuż przed nimi.</div>
 
+<h3 class="ex-title">Sprawdź się</h3>
 <div class="ex" data-ex="articles"></div>
 <div class="ex" data-ex="einder"></div>
 <div class="ex" data-ex="negation"></div>
 </section>
 
 <!-- ============ 4 ============ -->
-<section id="pos">
-<h2><span class="n">4.</span>Zaimki dzierżawcze (mein, dein, …)</h2>
+<section class="part" id="pos" data-title="mein, dein, sein…" data-desc="Zaimki dzierżawcze i Isabels">
+<div class="sec-head">
+  <div class="eyebrow">Dział 4</div>
+  <h2>Zaimki dzierżawcze</h2>
+  <p class="lead">Musisz dobrać zaimek do osoby (mein, dein, sein, ihr…) i dać mu końcówkę zależną od rzeczownika, który ktoś ma.</p>
+</div>
 <div class="grid2">
-<div class="wrap"><table>
-<tr><th>osoba</th><th>zaimek</th><th>znaczenie</th></tr>
+<div class="tbl"><table>
+<tr><th>Osoba</th><th>Zaimek</th><th>Znaczenie</th></tr>
 <tr><td>ich</td><td class="de">mein</td><td>mój</td></tr>
 <tr><td>du</td><td class="de">dein</td><td>twój</td></tr>
 <tr><td>er / es</td><td class="de">sein</td><td>jego</td></tr>
@@ -299,91 +406,93 @@ input.almost{border-color:var(--warn); background:var(--warn-soft)}
 <tr><td>wir</td><td class="de">unser</td><td>nasz</td></tr>
 <tr><td>ihr</td><td class="de">euer</td><td>wasz</td></tr>
 <tr><td>sie (oni)</td><td class="de">ihr</td><td>ich</td></tr>
-<tr><td>Sie (Pan/Pani)</td><td class="de">Ihr</td><td>Pana/Pani</td></tr>
+<tr><td>Sie (Pan/Pani)</td><td class="de">Ihr</td><td>Pana / Pani</td></tr>
 </table></div>
-<div class="wrap"><table>
-<tr><th>rodzaj rzeczownika</th><th>końcówka</th><th>przykład</th></tr>
-<tr><td>m (der)</td><td>–</td><td>mein Tisch, unser Sohn</td></tr>
-<tr><td>n (das)</td><td>–</td><td>mein Auto, euer Kind</td></tr>
-<tr><td>f (die)</td><td><b class="hl">-e</b></td><td>mein<b>e</b> Kamera, unser<b>e</b> Tochter</td></tr>
-<tr><td>pl (die)</td><td><b class="hl">-e</b></td><td>mein<b>e</b> Kinder, ihr<b>e</b> Eltern</td></tr>
+<div class="tbl"><table>
+<tr><th>Rzeczownik</th><th>Końcówka</th><th>Przykład</th></tr>
+<tr><td>der</td><td>–</td><td class="de">mein Tisch, unser Sohn</td></tr>
+<tr><td>das</td><td>–</td><td class="de">mein Auto, euer Kind</td></tr>
+<tr><td>die</td><td><b class="hl">-e</b></td><td class="de">mein<b class="hl">e</b> Kamera, unser<b class="hl">e</b> Tochter</td></tr>
+<tr><td>l. mnoga</td><td><b class="hl">-e</b></td><td class="de">mein<b class="hl">e</b> Kinder, ihr<b class="hl">e</b> Eltern</td></tr>
 </table></div>
 </div>
-<div class="rule"><b>Najważniejsze:</b> końcówka zależy od rzeczownika, który ktoś <b>ma</b>, a nie od osoby, która ma.<br>
-<i>Thomas hat eine Katze → Das ist <b>seine</b> Katze.</i> · <i>Tina hat einen Hund → Das ist <b>ihr</b> Hund.</i></div>
-<div class="tip"><b>euer + e = eure</b> (wypada „e”): <i>euer Tisch</i>, ale <i><b>eure</b> Kinder, <b>eure</b> Batterie</i>.<br>
-<b>ihr / Ihr:</b> „jej”, „ich” i grzecznościowe „Pana/Pani” brzmią tak samo. Forma grzecznościowa z wielkiej: <i>Wo arbeiten <b>Ihre</b> Kinder, Frau Meyer?</i></div>
+<div class="note rule">Końcówka zależy od <b>rzeczownika</b>, a nie od właściciela.<br><i>Thomas hat eine Katze → Das ist <b>seine</b> Katze.</i> · <i>Tina hat einen Hund → Das ist <b>ihr</b> Hund.</i></div>
+<div class="note warn"><b>euer + e = eure</b>: <i>euer Tisch</i>, ale <i><b>eure</b> Kinder</i>.<br><b>ihr / Ihr</b> brzmią tak samo. Forma grzecznościowa ma wielką literę: <i>Wo arbeiten <b>Ihre</b> Kinder, Frau Meyer?</i></div>
 
-<h3>Kogo? Dopełniacz z imieniem: -s</h3>
-<p><i>Isabel<b>s</b> Familie</i> = <i>die Familie von Isabel</i> · <i>Tina<b>s</b> Brüder</i> = <i>die Brüder von Tina</i> (bez apostrofu!).<br>
-Uwaga: po <b>von</b> nie ma -s: <i>die Brüder von <b>Oma</b></i>. Imię kończy się na -s/-ß/-x/-z: apostrof, np. <i>Hans' Auto</i>.</p>
+<h3>Czyje? Imię z -s</h3>
+<p><i>Isabel<b>s</b> Familie</i> = <i>die Familie von Isabel</i> · <i>Tina<b>s</b> Brüder</i> = <i>die Brüder von Tina</i>. Bez apostrofu. Po <b>von</b> nie dodajesz -s: <i>die Brüder von Oma</i>.</p>
 
+<h3 class="ex-title">Sprawdź się</h3>
 <div class="ex" data-ex="possessive"></div>
 <div class="ex" data-ex="possChoice"></div>
 <div class="ex" data-ex="genitive"></div>
 </section>
 
 <!-- ============ 5 ============ -->
-<section id="pl">
-<h2><span class="n">5.</span>Liczba mnoga</h2>
-<p>W liczbie mnogiej rodzajnik to zawsze <b>die</b>. Końcówki trzeba zapamiętać razem ze słowem, ale są typowe grupy:</p>
-<div class="wrap"><table>
-<tr><th>typ</th><th>kiedy często</th><th>przykłady</th></tr>
-<tr><td class="de">-e / ¨-e</td><td>wiele męskich, krótkie słowa</td><td>der Tag → die Tag<b>e</b>, der Tisch → Tisch<b>e</b>, der Stuhl → St<b>ü</b>hl<b>e</b>, der Sohn → S<b>ö</b>hn<b>e</b>, der Friseur → Friseur<b>e</b></td></tr>
-<tr><td class="de">-(e)n</td><td>żeńskie na -e, -in (→ <b>-innen</b>)</td><td>die Frau → Frau<b>en</b>, die Frage → Frage<b>n</b>, die Tante → Tante<b>n</b>, die Familie → Familie<b>n</b>, der Neffe → Neffe<b>n</b>, die Schauspielerin → Schauspielerin<b>nen</b></td></tr>
-<tr><td class="de">-er / ¨-er</td><td>wiele nijakich</td><td>das Bild → Bild<b>er</b>, das Kind → Kind<b>er</b>, das Wort → W<b>ö</b>rt<b>er</b>, das Buch → B<b>ü</b>ch<b>er</b>, der Mann → M<b>ä</b>nn<b>er</b></td></tr>
-<tr><td class="de">– / ¨</td><td>męskie/nijakie na <b>-er, -el, -en</b>; Mutter, Tochter</td><td>das Fenster → Fenster, der Onkel → Onkel, der Schauspieler → Schauspieler, die Mutter → M<b>ü</b>tter, die Tochter → T<b>ö</b>chter, der Bruder → Br<b>ü</b>der, der Vater → V<b>ä</b>ter</td></tr>
-<tr><td class="de">-s</td><td>zapożyczenia, słowa na -a, -o, -i, -y</td><td>das Foto → Foto<b>s</b>, das Auto → Auto<b>s</b>, das Hotel → Hotel<b>s</b>, das Handy → Handy<b>s</b>, der Cousin → Cousin<b>s</b>, der Steward → Steward<b>s</b>, die Kamera → Kamera<b>s</b></td></tr>
+<section class="part" id="pl" data-title="Liczba mnoga" data-desc="Pięć grup końcówek">
+<div class="sec-head">
+  <div class="eyebrow">Dział 5</div>
+  <h2>Liczba mnoga</h2>
+  <p class="lead">Musisz podać rodzajnik i liczbę mnogą słówek z lekcji i umieć przypisać je do grupy końcówek. W liczbie mnogiej rodzajnik to zawsze <b>die</b>.</p>
+</div>
+<div class="tbl"><table>
+<tr><th>Grupa</th><th>Kiedy często</th><th>Przykłady</th></tr>
+<tr><td class="de">-e / ¨-e</td><td>męskie, krótkie słowa</td><td>Tag → Tag<b class="hl">e</b> · Tisch → Tisch<b class="hl">e</b> · Stuhl → St<b class="hl">ü</b>hl<b class="hl">e</b> · Sohn → S<b class="hl">ö</b>hn<b class="hl">e</b> · Friseur → Friseur<b class="hl">e</b></td></tr>
+<tr><td class="de">-(e)n</td><td>żeńskie na -e i -in (→ -innen)</td><td>Frau → Frau<b class="hl">en</b> · Frage → Frage<b class="hl">n</b> · Tante → Tante<b class="hl">n</b> · Familie → Familie<b class="hl">n</b> · Neffe → Neffe<b class="hl">n</b> · Schauspielerin → Schauspielerin<b class="hl">nen</b></td></tr>
+<tr><td class="de">-er / ¨-er</td><td>nijakie</td><td>Bild → Bild<b class="hl">er</b> · Kind → Kind<b class="hl">er</b> · Wort → W<b class="hl">ö</b>rt<b class="hl">er</b> · Buch → B<b class="hl">ü</b>ch<b class="hl">er</b> · Mann → M<b class="hl">ä</b>nn<b class="hl">er</b></td></tr>
+<tr><td class="de">– / ¨</td><td>na -er, -el, -en; Mutter, Tochter</td><td>Fenster → Fenster · Onkel → Onkel · Schauspieler → Schauspieler · Mutter → M<b class="hl">ü</b>tter · Tochter → T<b class="hl">ö</b>chter · Bruder → Br<b class="hl">ü</b>der</td></tr>
+<tr><td class="de">-s</td><td>zapożyczenia, na -a, -o, -y</td><td>Foto → Foto<b class="hl">s</b> · Auto → Auto<b class="hl">s</b> · Hotel → Hotel<b class="hl">s</b> · Cousin → Cousin<b class="hl">s</b> · Steward → Steward<b class="hl">s</b></td></tr>
 </table></div>
-<div class="tip">Słowa tylko w liczbie mnogiej: <b>die Eltern</b> (rodzice), <b>die Geschwister</b> (rodzeństwo), <b>die Großeltern</b> (dziadkowie), <b>die USA</b>.</div>
+<div class="note tipp">Tylko w liczbie mnogiej: <b>die Eltern</b> (rodzice), <b>die Geschwister</b> (rodzeństwo), <b>die Großeltern</b> (dziadkowie), <b>die USA</b>.</div>
+<h3 class="ex-title">Sprawdź się</h3>
 <div class="ex" data-ex="plural"></div>
 </section>
 
 <!-- ============ 6 ============ -->
-<section id="licz">
-<h2><span class="n">6.</span>Liczby, lata i godziny</h2>
+<section class="part" id="licz" data-title="Liczby i godziny" data-desc="Liczby, lata, godziny, dni">
+<div class="sec-head">
+  <div class="eyebrow">Dział 6</div>
+  <h2>Liczby, lata, godziny i dni</h2>
+  <p class="lead">Musisz napisać słownie liczby do 100 i lata urodzenia, podać godzinę potocznie i oficjalnie oraz znać po kolei dni tygodnia i pory dnia.</p>
+</div>
 <div class="grid2">
-<div class="wrap"><table>
-<tr><th>0–12</th><th>13–19</th><th>dziesiątki</th></tr>
-<tr><td>null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, <b>elf, zwölf</b></td>
+<div class="tbl"><table>
+<tr><th>0–12</th><th>13–19</th><th>Dziesiątki</th></tr>
+<tr><td style="color:var(--ink)">null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, <b>elf</b>, <b>zwölf</b></td>
 <td>dreizehn, vierzehn, fünfzehn, <b>sechzehn</b>, <b>siebzehn</b>, achtzehn, neunzehn</td>
 <td>zwanzig, <b>dreißig</b>, vierzig, fünfzig, <b>sechzig</b>, <b>siebzig</b>, achtzig, neunzig, (ein)hundert</td></tr>
 </table></div>
-<div class="rule"><b>21–99: jedności + und + dziesiątki, razem!</b><br>
-45 = <b>fünfundvierzig</b> · 98 = <b>achtundneunzig</b><br>
-21 = <b>ein</b>undzwanzig (nie „eins”) · 81 = <b>ein</b>undachtzig<br>
-Uwaga: se<b>ch</b>zehn/se<b>ch</b>zig (bez s), sieb<b>z</b>ehn/sieb<b>z</b>ig (bez en), drei<b>ß</b>ig (ß!)</div>
+<div class="note rule" style="margin:0"><b>21–99: jedności + und + dziesiątki, jednym słowem.</b><br>45 = fünf<b>und</b>vierzig · 98 = acht<b>und</b>neunzig<br>21 = <b>ein</b>undzwanzig (nie „eins”)<br>Bez liter: se<b>ch</b>zehn, sie<b>b</b>zig. Z ß: drei<b>ß</b>ig.</div>
 </div>
-<h3>Lata i „urodzony”</h3>
-<p>Do 1999: <b>setki + hundert + reszta</b>: 1987 = <b>neunzehnhundertsiebenundachtzig</b>, 1965 = neunzehnhundertfünfundsechzig.<br>
-Od 2000: <b>zweitausend + reszta</b>: 2010 = <b>zweitausendzehn</b>, 2004 = zweitausendvier.</p>
-<div class="tip"><i>Wann bist du geboren?</i> – <i>Ich bin <b>1987</b> geboren.</i> albo <i>Ich bin <b>im Jahr</b> 1987 geboren.</i> NIGDY „in 1987”!<br>
-<i>Raul ist 1987 geboren.</i> · <i>Wir sind 2004 geboren.</i></div>
 
-<h3>Godziny: Wie spät ist es? / Wie viel Uhr ist es?</h3>
-<div class="wrap"><table>
-<tr><th>godzina</th><th>potocznie (inoffiziell)</th><th>oficjalnie (offiziell)</th></tr>
-<tr><td>8:00</td><td>acht (Uhr)</td><td>acht Uhr</td></tr>
-<tr><td>8:05 / 8:10</td><td>fünf / zehn <b>nach</b> acht</td><td>acht Uhr fünf / zehn</td></tr>
-<tr><td>8:15</td><td><b>Viertel nach</b> acht</td><td>acht Uhr fünfzehn</td></tr>
-<tr><td>8:20</td><td>zwanzig nach acht <i>(albo zehn vor halb neun)</i></td><td>acht Uhr zwanzig</td></tr>
-<tr><td>8:25</td><td>fünf <b>vor halb neun</b></td><td>acht Uhr fünfundzwanzig</td></tr>
-<tr><td>8:30</td><td><b>halb neun</b> (!)</td><td>acht Uhr dreißig</td></tr>
-<tr><td>8:35</td><td>fünf <b>nach halb neun</b></td><td>acht Uhr fünfunddreißig</td></tr>
-<tr><td>8:40</td><td>zwanzig vor neun <i>(albo zehn nach halb neun)</i></td><td>acht Uhr vierzig</td></tr>
-<tr><td>8:45</td><td><b>Viertel vor neun</b></td><td>acht Uhr fünfundvierzig</td></tr>
-<tr><td>8:50 / 8:55</td><td>zehn / fünf <b>vor neun</b></td><td>acht Uhr fünfzig / fünfundfünfzig</td></tr>
-<tr><td>13:05</td><td>fünf nach <b>eins</b> (potocznie zegar 12-godzinny)</td><td><b>dreizehn</b> Uhr fünf</td></tr>
-<tr><td>1:00</td><td><b>ein</b> Uhr / eins</td><td>ein Uhr</td></tr>
+<h3>Lata i „urodzony”</h3>
+<p>Do 1999: setki + <b>hundert</b> + reszta: 1987 = <b>neunzehnhundertsiebenundachtzig</b>. Od 2000: <b>zweitausend</b> + reszta: 2010 = <b>zweitausendzehn</b>.</p>
+<div class="note warn"><i>Ich bin <b>1987</b> geboren.</i> albo <i>Ich bin <b>im Jahr</b> 1987 geboren.</i> Nigdy „in 1987”.</div>
+
+<h3>Godziny</h3>
+<div class="tbl"><table>
+<tr><th>Godzina</th><th>Potocznie</th><th>Oficjalnie</th></tr>
+<tr><td>8:00</td><td class="de">acht (Uhr)</td><td>acht Uhr</td></tr>
+<tr><td>8:05 / 8:10</td><td class="de">fünf / zehn <b class="hl">nach</b> acht</td><td>acht Uhr fünf / zehn</td></tr>
+<tr><td>8:15</td><td class="de"><b class="hl">Viertel nach</b> acht</td><td>acht Uhr fünfzehn</td></tr>
+<tr><td>8:20</td><td class="de">zwanzig nach acht</td><td>acht Uhr zwanzig</td></tr>
+<tr><td>8:25</td><td class="de">fünf <b class="hl">vor halb</b> neun</td><td>acht Uhr fünfundzwanzig</td></tr>
+<tr><td>8:30</td><td class="de"><b class="hl">halb neun</b></td><td>acht Uhr dreißig</td></tr>
+<tr><td>8:35</td><td class="de">fünf <b class="hl">nach halb</b> neun</td><td>acht Uhr fünfunddreißig</td></tr>
+<tr><td>8:40</td><td class="de">zwanzig vor neun</td><td>acht Uhr vierzig</td></tr>
+<tr><td>8:45</td><td class="de"><b class="hl">Viertel vor</b> neun</td><td>acht Uhr fünfundvierzig</td></tr>
+<tr><td>8:50 / 8:55</td><td class="de">zehn / fünf <b class="hl">vor</b> neun</td><td>acht Uhr fünfzig / fünfundfünfzig</td></tr>
+<tr><td>13:05</td><td class="de">fünf nach <b>eins</b></td><td><b>dreizehn</b> Uhr fünf</td></tr>
 </table></div>
-<div class="rule"><b>halb</b> = „wpół do”, liczysz do <b>następnej</b> godziny, tak samo jak po polsku: 10:30 = <b>halb elf</b> (wpół do jedenastej).<br>
-Pytanie „o której?”: <i>Wann?</i> – <b>um</b> acht Uhr.</div>
+<div class="note rule"><b>halb</b> liczysz do <b>następnej</b> godziny, jak polskie „wpół do”: 10:30 = <b>halb elf</b>.<br>„O której?”: <i>Wann?</i> – <b>um</b> acht Uhr.</div>
 
 <h3>Dni i pory dnia</h3>
-<p><b>Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag</b> (wszystkie <i>der</i>; „w poniedziałek” = <b>am</b> Montag).<br>
-<b>am Morgen</b> (rano) → <b>am Vormittag</b> (przedpołudnie) → <b>am Mittag</b> (południe) → <b>am Nachmittag</b> (popołudnie) → <b>am Abend</b> (wieczór) → <b>in der Nacht</b> (w nocy, wyjątek!).<br>
-heute = dziś, morgen = jutro.</p>
+<div class="grid2">
+<div class="card"><b>Montag · Dienstag · Mittwoch · Donnerstag · Freitag · Samstag · Sonntag</b><p class="small muted" style="margin:8px 0 0">Wszystkie są rodzaju męskiego (der). „W poniedziałek” = <b>am</b> Montag. heute = dziś, morgen = jutro.</p></div>
+<div class="card"><b>am Morgen → am Vormittag → am Mittag → am Nachmittag → am Abend → in der Nacht</b><p class="small muted" style="margin:8px 0 0">Kolejno: rano, przedpołudnie, południe, popołudnie, wieczór, noc. Noc to wyjątek: <b>in der</b> Nacht.</p></div>
+</div>
 
+<h3 class="ex-title">Sprawdź się</h3>
 <div class="ex" data-ex="genNumbers"></div>
 <div class="ex" data-ex="genYears"></div>
 <div class="ex" data-ex="genTime"></div>
@@ -391,83 +500,148 @@ heute = dziś, morgen = jutro.</p>
 </section>
 
 <!-- ============ 7 ============ -->
-<section id="przyim">
-<h2><span class="n">7.</span>Przyimki i kraje</h2>
-<div class="wrap"><table>
-<tr><th>przyimek</th><th>użycie</th><th>przykład</th></tr>
-<tr><td class="de">aus</td><td>skąd? (pochodzenie)</td><td>Ich komme <b>aus</b> Polen.</td></tr>
+<section class="part" id="przyim" data-title="Przyimki" data-desc="aus, in, am, um, von, als">
+<div class="sec-head">
+  <div class="eyebrow">Dział 7</div>
+  <h2>Przyimki i kraje</h2>
+  <p class="lead">Musisz wstawić właściwy przyimek i pamiętać o kilku krajach z rodzajnikiem.</p>
+</div>
+<div class="tbl"><table>
+<tr><th>Przyimek</th><th>Użycie</th><th>Przykład</th></tr>
+<tr><td class="de">aus</td><td>skąd?</td><td>Ich komme <b>aus</b> Polen.</td></tr>
 <tr><td class="de">in</td><td>gdzie? (kraj, miasto)</td><td>Ich wohne <b>in</b> Krakau. Der Pub ist <b>in</b> Prag.</td></tr>
-<tr><td class="de">am</td><td>dni tygodnia, pory dnia</td><td><b>am</b> Sonntag, <b>am</b> Abend (ale <b>in der</b> Nacht)</td></tr>
+<tr><td class="de">am</td><td>dzień tygodnia, pora dnia</td><td><b>am</b> Sonntag, <b>am</b> Abend (ale <b>in der</b> Nacht)</td></tr>
 <tr><td class="de">um</td><td>dokładna godzina</td><td><b>um</b> 20 Uhr</td></tr>
-<tr><td class="de">von</td><td>„czyj?”, „czego?”</td><td>die Hauptstadt <b>von</b> Tschechien, die Nummer <b>von</b> Adrian</td></tr>
+<tr><td class="de">von</td><td>czyj? czego?</td><td>die Hauptstadt <b>von</b> Tschechien, die Nummer <b>von</b> Adrian</td></tr>
 <tr><td class="de">als</td><td>jako (zawód)</td><td>Sie arbeitet <b>als</b> Ärztin.</td></tr>
 </table></div>
-<div class="rule"><b>Kraje z rodzajnikiem</b> (większość krajów go NIE ma: Deutschland, Polen, Italien, Tschechien, Dänemark, Frankreich, Thailand …):
-<ul>
-<li><b>die</b> Schweiz, <b>die</b> Türkei, <b>die</b> Ukraine, <b>die</b> Slowakei → aus <b>der</b> Schweiz / in <b>der</b> Schweiz</li>
-<li><b>die USA</b> (l. mnoga) → aus <b>den</b> USA / in <b>den</b> USA</li>
-</ul></div>
+<div class="note rule">Większość krajów nie ma rodzajnika (Deutschland, Polen, Italien, Tschechien, Dänemark, Frankreich, Thailand). Wyjątki:
+<ul><li><b>die</b> Schweiz, Türkei, Ukraine, Slowakei → aus <b>der</b> Schweiz, in <b>der</b> Türkei</li>
+<li><b>die USA</b> (l. mnoga) → aus <b>den</b> USA, in <b>den</b> USA</li></ul></div>
+<h3 class="ex-title">Sprawdź się</h3>
 <div class="ex" data-ex="preps"></div>
 </section>
 
 <!-- ============ 8 ============ -->
-<section id="zaw">
-<h2><span class="n">8.</span>Zawody (forma żeńska) i rodzina</h2>
-<p>Forma żeńska zwykle: <b>+ in</b> (liczba mnoga <b>-innen</b>): Lehrer → Lehrer<b>in</b>, Musiker → Musiker<b>in</b>, Manager → Manager<b>in</b>, Friseur → Friseur<b>in</b>.</p>
-<div class="tip"><b>Wyjątki:</b> Koch → K<b>ö</b>ch<b>in</b> · Arzt → <b>Ä</b>rzt<b>in</b> · Kapitän → Kapitän<b>in</b> · Steward → <b>Stewardess</b> · Krankenpfleger → Krankenpfleger<b>in</b> / Krankenschwester.<br>
-Przed zawodem nie stawiasz rodzajnika: <i>Ich bin Lehrerin.</i> (nie „eine Lehrerin”).</div>
-<div class="wrap"><table>
-<tr><th>męskie</th><th>żeńskie</th><th>razem</th></tr>
-<tr><td>der Vater</td><td>die Mutter</td><td>die Eltern</td></tr>
-<tr><td>der Bruder</td><td>die Schwester</td><td>die Geschwister</td></tr>
-<tr><td>der Sohn</td><td>die Tochter</td><td>die Kinder</td></tr>
-<tr><td>der Großvater / Opa</td><td>die Großmutter / Oma</td><td>die Großeltern</td></tr>
-<tr><td>der Onkel</td><td>die Tante</td><td></td></tr>
-<tr><td>der Cousin</td><td>die Cousine</td><td></td></tr>
-<tr><td>der Neffe</td><td>die Nichte</td><td></td></tr>
-<tr><td>der Mann (mąż)</td><td>die Frau (żona)</td><td></td></tr>
+<section class="part" id="zaw" data-title="Zawody i rodzina" data-desc="Formy żeńskie, członkowie rodziny">
+<div class="sec-head">
+  <div class="eyebrow">Dział 8</div>
+  <h2>Zawody i rodzina</h2>
+  <p class="lead">Musisz utworzyć żeńską formę zawodu i znać pary członków rodziny.</p>
+</div>
+<p>Forma żeńska to zwykle <b>+in</b>, a w liczbie mnogiej <b>-innen</b>: Lehrer → Lehrer<b class="hl">in</b>, Musiker → Musiker<b class="hl">in</b>, Manager → Manager<b class="hl">in</b>, Friseur → Friseur<b class="hl">in</b>, Erzieher → Erzieher<b class="hl">in</b>.</p>
+<div class="note warn">Koch → K<b>ö</b>chin · Arzt → <b>Ä</b>rztin · Steward → <b>Stewardess</b> · Krankenpfleger → Krankenpflegerin albo Krankenschwester.<br>Przed zawodem nie ma rodzajnika: <i>Ich bin Lehrerin.</i></div>
+<div class="grid2">
+<div class="tbl"><table>
+<tr><th>Męskie</th><th>Żeńskie</th><th>Razem</th></tr>
+<tr><td class="de">der Vater</td><td class="de">die Mutter</td><td>die Eltern</td></tr>
+<tr><td class="de">der Bruder</td><td class="de">die Schwester</td><td>die Geschwister</td></tr>
+<tr><td class="de">der Sohn</td><td class="de">die Tochter</td><td>die Kinder</td></tr>
+<tr><td class="de">der Großvater / Opa</td><td class="de">die Großmutter / Oma</td><td>die Großeltern</td></tr>
+<tr><td class="de">der Onkel</td><td class="de">die Tante</td><td></td></tr>
+<tr><td class="de">der Cousin</td><td class="de">die Cousine</td><td></td></tr>
+<tr><td class="de">der Neffe</td><td class="de">die Nichte</td><td></td></tr>
+<tr><td class="de">der Mann (mąż)</td><td class="de">die Frau (żona)</td><td></td></tr>
 </table></div>
-<p>Stan cywilny: <b>ledig</b> (wolny/a), <b>verheiratet</b> (żonaty/zamężna), <b>geschieden</b> (rozwiedziony/a).</p>
+<div class="card"><b>Stan cywilny i praca</b><ul class="small">
+<li><b>ledig</b> – wolny/a · <b>verheiratet</b> – żonaty/zamężna · <b>geschieden</b> – rozwiedziony/a</li>
+<li><b>selbstständig</b> – pracuję na własny rachunek</li>
+<li><i>Was sind Sie von Beruf?</i> – <i>Ich bin Arzt.</i> = <i>Ich arbeite als Arzt.</i></li></ul></div>
+</div>
+<h3 class="ex-title">Sprawdź się</h3>
 <div class="ex" data-ex="jobs"></div>
 <div class="ex" data-ex="family"></div>
 </section>
 
+<!-- ============ 9 ============ -->
+<section class="part" id="zwroty" data-title="Zwroty" data-desc="Redemittel, gern, Lieblings-, odpowiedzi">
+<div class="sec-head">
+  <div class="eyebrow">Dział 9</div>
+  <h2>Zwroty i słownictwo</h2>
+  <p class="lead">Tak zwane Redemittel. W testach z Motive ta część daje najwięcej punktów: odpowiedzi na proste pytania, zdania o czasie wolnym i zwroty, które znaczą to samo.</p>
+</div>
+<div class="grid2">
+<div class="card"><b>W rozmowie</b><ul class="small">
+<li><b>Wie bitte?</b> – Słucham? / Proszę?</li>
+<li><b>Entschuldigung!</b> / <b>Entschuldige!</b> – Przepraszam! (do Pana/Pani / do ciebie)</li>
+<li><b>Tut mir leid.</b> – Przykro mi.</li>
+<li><b>Wie schreibt man das?</b> = <b>Wie buchstabiert man das?</b></li>
+<li><b>Buchstabieren Sie bitte!</b> – Proszę przeliterować.</li>
+<li><b>Wie heißt „Stuhl” auf Polnisch?</b> – <b>Ich glaube</b>, „krzesło”.</li>
+<li><b>Was meinen Sie?</b> = <b>Was glauben Sie?</b></li>
+<li><b>Ist der Stuhl noch frei?</b> – Czy to krzesło jest wolne?</li></ul></div>
+<div class="card"><b>O tym, co lubisz</b><ul class="small">
+<li><i>Ich koche <b>gern</b>.</i> · <i>Ich spiele <b>gern</b> Tennis.</i> (gern stoi po czasowniku)</li>
+<li><i>Wie <b>findest</b> du …? – Ich finde … toll / schön / interessant / langweilig / schrecklich.</i></li>
+<li><b>Lieblings-</b> = ulubiony: <i>mein Lieblingsfilm, meine Lieblingsstadt, meine Lieblingszahl</i></li>
+<li>Czas wolny: <b>kochen, schwimmen, Tennis spielen, im Internet surfen, skypen, Musik hören, Sprachen lernen, wandern, tanzen, Hausarbeit machen</b></li>
+<li><i>wohnen</i> = <i>leben</i> (mieszkać)</li></ul></div>
+</div>
+
+<h3>Pytania o ciebie: przygotuj odpowiedzi</h3>
+<div class="card qa">
+<div><span>Wie heißen Sie? / Wie ist Ihr Name?</span><span class="a">Ich heiße … / Mein Name ist …</span></div>
+<div><span>Woher kommen Sie? Wo wohnen Sie?</span><span class="a">Ich komme aus Polen. Ich wohne in …</span></div>
+<div><span>Wie alt sind Sie? Wann sind Sie geboren?</span><span class="a">Ich bin … Jahre alt. Ich bin 2004 geboren.</span></div>
+<div><span>Wie viele Geschwister hast du?</span><span class="a">Ich habe zwei Geschwister. / Ich habe keine Geschwister.</span></div>
+<div><span>Wie heißen deine Eltern? Wie alt sind sie?</span><span class="a">Meine Eltern heißen … und … Sie sind … und … Jahre alt.</span></div>
+<div><span>Sind Sie verheiratet / geschieden?</span><span class="a">Nein, ich bin ledig.</span></div>
+<div><span>Was ist Ihre Lieblingszahl?</span><span class="a">Meine Lieblingszahl ist sieben.</span></div>
+<div><span>Wie finden Sie Brad Pitt?</span><span class="a">Ich finde Brad Pitt toll. / Ich finde ihn langweilig.</span></div>
+<div><span>Was machst du gern?</span><span class="a">Ich koche gern und ich höre gern Musik.</span></div>
+</div>
+
+<h3 class="ex-title">Sprawdź się</h3>
+<div class="ex" data-ex="answers"></div>
+<div class="ex" data-ex="freizeit"></div>
+<div class="ex" data-ex="adjectives"></div>
+<div class="ex" data-ex="synonyms"></div>
+</section>
+
 <!-- ============ KOLOS ============ -->
-<section id="kolos">
-<h2><span class="n">🎯</span>Próbny kolos</h2>
-<p>30 losowych zadań ze wszystkich działów. Rozwiąż wszystkie, potem kliknij „Sprawdź”. „Nowy kolos” losuje inny zestaw. Za ok. 80% i więcej jesteś dobrze przygotowany.</p>
+<section class="part" id="kolos" data-title="Próbny kolos" data-desc="30 losowych zadań ze wszystkich działów">
+<div class="sec-head">
+  <div class="eyebrow">Na koniec</div>
+  <h2>Próbny kolos</h2>
+  <p class="lead">30 losowych zadań ze wszystkich działów. Rozwiąż wszystkie i kliknij „Sprawdź”. Jeśli masz 80% albo więcej, jesteś dobrze przygotowany. „Losuj nowe” daje inny zestaw.</p>
+</div>
 <div class="ex" data-ex="kolos"></div>
 </section>
 </main>
-<footer class="foot">Strona do nauki, bez reklam, niezwiązana z wydawnictwem Hueber ani z uczelnią. Ćwiczenia są napisane od zera, bez treści podręcznika Motive. Odpowiedzi nie są nigdzie zapisywane ani wysyłane.</footer>
 
-<div class="kbd" id="kbd"><span>wstaw:</span>
+<footer>Strona do nauki, bez reklam, niezwiązana z wydawnictwem Hueber ani z uczelnią. Ćwiczenia są napisane od zera, bez treści podręcznika Motive. Wyniki zapisują się tylko w tej przeglądarce i nigdzie nie są wysyłane. Ctrl+P drukuje samą teorię jako ściągę.</footer>
+
+<div class="kbd" id="kbd" aria-label="Wstaw znak">
 <button>ä</button><button>ö</button><button>ü</button><button>ß</button><button>Ä</button><button>Ö</button><button>Ü</button></div>
 
 <script>
 /* ======================= BANK ZADAŃ ======================= */
 // gap: {} = luka; odpowiedzi: tablica (po jednej na lukę), warianty rozdzielone "|"
-// choice: q + opts + a
-// full: q (w [..] podkreślenie) + a (warianty "|")
+// choice: q + opts + a · full: q ([..] = podkreślenie) + a (warianty "|")
 const EX = {
 verbs:{title:"Odmiana czasowników", instr:"Wpisz czasownik w odpowiedniej formie.", type:"gap", items:[
  ["Wo {} ihr? (wohnen)","wohnt"],
  ["Paula {} in Hamburg. (arbeiten)","arbeitet"],
  ["{} du heute? (arbeiten)","Arbeitest"],
  ["Wie {} du? (heißen)","heißt"],
+ ["Wie {} „Stuhl” auf Polnisch? (heißen)","heißt"],
  ["Wie {} ihr den Film? (finden)","findet"],
  ["Mein Bruder {} sehr gern. (tanzen)","tanzt"],
+ ["Ich {} nicht so oft. (wandern)","wandere"],
  ["Am Sonntag {} wir oft. (wandern)","wandern"],
  ["{} du Englisch? (sprechen)","Sprichst"],
- ["Hans {} ein bisschen Deutsch. (verstehen)","versteht"],
+ ["{} du auch ein bisschen Deutsch? (verstehen)","Verstehst"],
+ ["{} du gern Kaffee? (trinken)","Trinkst"],
  ["Ich {} gern Spaghetti. (kochen)","koche"],
  ["{} Sie aus Polen, Herr Nowak? (kommen)","Kommen"],
- ["Wie {} man das? (buchstabieren)","buchstabiert"],
+ ["Ich heiße Schmidt. {} Sie bitte! (buchstabieren)","Buchstabieren"],
+ ["{} Sie bitte langsam! (sprechen)","Sprechen"],
  ["Laura {} drei Sprachen. (lernen)","lernt"],
  ["Du {} den Film toll? (finden)","findest"],
  ["Ich {}, er kommt morgen. (glauben)","glaube"],
  ["Wer {} in München? (leben)","lebt"],
  ["{} ihr gern Tennis? (spielen)","Spielt"],
+ ["Wir {} die Sonne und das Meer. (lieben)","lieben"],
  ["Meine Töchter {} als Ärztinnen. (arbeiten)","arbeiten"]
 ]},
 seinhaben:{title:"sein i haben", instr:"Wpisz właściwą formę czasownika z nawiasu.", type:"gap", items:[
@@ -482,9 +656,11 @@ seinhaben:{title:"sein i haben", instr:"Wpisz właściwą formę czasownika z na
  ["Hallo, wir {} Leonie und Anja. (sein)","sind"],
  ["{} Sie Herr Schmidt? (sein)","Sind"],
  ["{} ihr Fragen? (haben)","Habt"],
- ["Lucy {} am Samstag frei. (haben)","hat"],
+ ["{} Hans morgen frei? (sein)","Ist"],
+ ["In New York {} es jetzt Nacht. (sein)","ist"],
  ["Mein Name {} Ola. (sein)","ist"],
- ["Ich {} am Samstag nicht frei. (haben)","habe"]
+ ["Ich {} am Samstag nicht frei. (haben)","habe"],
+ ["Flora {} frei, wir {} leider nicht frei. (haben)",["hat","haben"]]
 ]},
 qwords:{title:"Które słowo pytające?", instr:"Kliknij właściwe słowo.", type:"choice", opts:["Wer","Was","Wie","Wo","Woher","Wann","Wie viele"], items:[
  ["___ kommst du? – Aus Polen.","Woher"],
@@ -500,26 +676,38 @@ qwords:{title:"Które słowo pytające?", instr:"Kliknij właściwe słowo.", ty
  ["___ sind Sie von Beruf? – Ich bin Arzt.","Was"],
  ["___ hast du frei? – Am Freitag.","Wann"],
  ["___ findest du Berlin? – Toll!","Wie"],
- ["___ ist die Telefonnummer von Isabel?","Wie"]
+ ["___ ist die Telefonnummer von Isabel?","Wie"],
+ ["___ ist am Nachmittag mit den Kindern? – Aida.","Wer"]
 ]},
-questions:{title:"Ułóż pytanie", instr:"Zapytaj o podkreśloną część (całe pytanie, ze znakiem zapytania albo bez).", type:"full", items:[
+scramble:{title:"Ułóż pytanie z rozsypanki", instr:"Napisz całe pytanie we właściwej kolejności.", type:"full", items:[
+ ["heißt / wie / Frau / die / ?","Wie heißt die Frau?"],
+ ["kommst / woher / du / Anna, / ?","Anna, woher kommst du?|Woher kommst du, Anna?"],
+ ["am / habt / Montag / ihr / frei / ?","Habt ihr am Montag frei?"],
+ ["Berlin / ist / Deutschland / in / ?","Ist Berlin in Deutschland?"],
+ ["wo / Eva und Kurt / sind / ?","Wo sind Eva und Kurt?"],
+ ["spät / es / wie / ist / ?","Wie spät ist es?"],
+ ["du / Englisch / sprichst / ?","Sprichst du Englisch?"],
+ ["Sie / von Beruf / was / sind / ?","Was sind Sie von Beruf?"]
+]},
+questions:{title:"Zapytaj o podkreśloną część", instr:"Napisz całe pytanie (znak zapytania możesz pominąć).", type:"full", items:[
  ["Anna kommt [aus Italien].","Woher kommt Anna?"],
- ["Wir wohnen [in Berlin].","Wo wohnt ihr?|Wo wohnen Sie?"],
+ ["Wir wohnen [in Frankreich].","Wo wohnt ihr?|Wo wohnen Sie?"],
  ["Er heißt [Paul].","Wie heißt er?"],
- ["Es ist [zehn Uhr].","Wie spät ist es?|Wie viel Uhr ist es?"],
+ ["Es ist [fünf Uhr].","Wie spät ist es?|Wie viel Uhr ist es?"],
  ["Das ist [ein Buch].","Was ist das?"],
  ["Das ist [Hans].","Wer ist das?"],
  ["Martin kommt [morgen].","Wann kommt Martin?"],
  ["Die Telefonnummer ist [0176 345 678].","Wie ist die Telefonnummer?"],
+ ["Zwei plus drei ist [fünf].","Wie viel ist zwei plus drei?|Was ist zwei plus drei?"],
  ["[Ja], ich spreche Englisch.","Sprichst du Englisch?|Sprechen Sie Englisch?"],
  ["Ich bin [22] Jahre alt.","Wie alt bist du?|Wie alt sind Sie?"],
  ["Wir gehen [am Montag] ins Museum.","Wann geht ihr ins Museum?|Wann gehen Sie ins Museum?"],
  ["[Ja], der Stuhl ist noch frei.","Ist der Stuhl noch frei?"],
  ["Ich habe [zwei] Geschwister.","Wie viele Geschwister hast du?|Wie viele Geschwister haben Sie?"],
  ["Ich bin [Lehrerin] von Beruf.","Was bist du von Beruf?|Was sind Sie von Beruf?"],
- ["Maria kommt [aus Rom].","Woher kommt Maria?"]
+ ["Wir heißen [Ramon und Sabrya].","Wie heißt ihr?|Wie heißen Sie?"]
 ]},
-wordorder:{title:"Szyk: zacznij od innego wyrazu", instr:"Przepisz zdanie, zaczynając od słów w nawiasie.", type:"full", items:[
+wordorder:{title:"Zacznij od innego wyrazu", instr:"Przepisz zdanie, zaczynając od słów w nawiasie.", type:"full", items:[
  ["Ich habe am Montag frei. (Am Montag …)","Am Montag habe ich frei."],
  ["Ich finde Comics toll. (Comics …)","Comics finde ich toll."],
  ["Wir gehen am Abend ins Kino. (Am Abend …)","Am Abend gehen wir ins Kino."],
@@ -546,9 +734,9 @@ articles:{title:"der, die czy das?", instr:"Kliknij rodzajnik.", type:"choice", 
  ["Lampe","die"],["Heft","das"],["Kugelschreiber","der"],["Fenster","das"],["Telefonnummer","die"],["Zahl","die"],
  ["Familie","die"],["Frage","die"],["Wort","das"],["Buch","das"],["Tisch","der"],["Pizza","die"],
  ["Gitarre","die"],["Bleistift","der"],["Uhr","die"],["Nacht","die"],["Abend","der"],["Land","das"],
- ["Stadt","die"],["Musik","die"],["Sprache","die"],["Kind","das"],["Computer","der"],["Name","der"]
+ ["Stadt","die"],["Musik","die"],["Sprache","die"],["Kind","das"],["Computer","der"],["Name","der"],["WC","das"],["Post","die"]
 ]},
-einder:{title:"ein/eine czy der/die/das?", instr:"Wpisz rodzajnik nieokreślony (nowa rzecz) albo określony (znana rzecz).", type:"gap", items:[
+einder:{title:"ein/eine czy der/die/das?", instr:"Nowa rzecz: ein/eine. Rzecz już znana: der/die/das.", type:"gap", items:[
  ["Das ist {} Buch. {} Buch kostet 5 €.",["ein","Das"]],
  ["Das ist {} Pizza. {} Pizza kostet 8 €.",["eine","Die"]],
  ["Das ist {} Bus. {} Bus ist neu.",["ein","Der"]],
@@ -558,29 +746,33 @@ einder:{title:"ein/eine czy der/die/das?", instr:"Wpisz rodzajnik nieokreślony 
  ["Das ist {} Gitarre. {} Gitarre kostet 23 €.",["eine","Die"]],
  ["Das ist {} Foto. {} Foto ist schön.",["ein","Das"]]
 ]},
-negation:{title:"Zaprzecz (kein albo nicht)", instr:"Napisz całe zdanie z przeczeniem.", type:"full", items:[
+negation:{title:"Zaprzecz: kein albo nicht", instr:"Napisz całe zdanie z przeczeniem.", type:"full", items:[
  ["Da ist eine Lampe.","Da ist keine Lampe."],
  ["Das ist ein Stuhl.","Das ist kein Stuhl."],
+ ["Da ist ein WC.","Da ist kein WC."],
  ["Ihr habt frei.","Ihr habt nicht frei."],
  ["Anna kommt.","Anna kommt nicht."],
+ ["Roman kommt am Abend.","Roman kommt am Abend nicht.|Roman kommt nicht am Abend."],
  ["Das Fenster ist groß.","Das Fenster ist nicht groß."],
  ["Hier ist der Kugelschreiber.","Hier ist der Kugelschreiber nicht.|Hier ist nicht der Kugelschreiber."],
  ["Da kommt ein Taxi.","Da kommt kein Taxi."],
+ ["Nummer zwei ist ein Bleistift.","Nummer zwei ist kein Bleistift."],
  ["Ich habe Kinder.","Ich habe keine Kinder."],
  ["Das ist Frau Klein.","Das ist nicht Frau Klein."],
  ["Martina kommt am Montag.","Martina kommt am Montag nicht.|Martina kommt nicht am Montag."],
- ["Das ist ein Heft.","Das ist kein Heft."],
  ["Das Wort kenne ich.","Das Wort kenne ich nicht."]
 ]},
-possessive:{title:"Wpisz zaimek dzierżawczy", instr:"Uważaj na rodzaj rzeczownika (der/das: bez końcówki, die/l. mn.: -e).", type:"gap", items:[
+possessive:{title:"Wpisz zaimek dzierżawczy", instr:"der/das: bez końcówki, die/l. mnoga: -e.", type:"gap", items:[
  ["Ich habe einen Hund. Das ist {} Hund.","mein"],
  ["Du hast eine Katze. Das ist {} Katze.","deine"],
  ["Paul hat ein Auto. Das ist {} Auto.","sein"],
  ["Lena hat einen Computer. Das ist {} Computer.","ihr"],
  ["Lena hat zwei Brüder. Das sind {} Brüder.","ihre"],
  ["Wir haben eine Tochter. Das ist {} Tochter.","unsere"],
+ ["Wir haben vier Stühle. Das sind {} Stühle.","unsere"],
  ["Ihr habt ein Haus. Das ist {} Haus.","euer"],
  ["Ihr habt zwei Kinder. Das sind {} Kinder.","eure"],
+ ["Ihr habt eine Batterie. Das ist {} Batterie.","eure"],
  ["Herr Weber, ist das {} Handy?","Ihr"],
  ["Frau Weber, sind das {} Kinder?","Ihre"],
  ["Das Kind hat einen Ball. Das ist {} Ball.","sein"],
@@ -588,9 +780,8 @@ possessive:{title:"Wpisz zaimek dzierżawczy", instr:"Uważaj na rodzaj rzeczown
  ["Ich heiße Ola. {} Eltern kommen aus Polen.","Meine"],
  ["Wir haben drei Tanten. {} Tanten leben in Köln.","Unsere"],
  ["Alex hat keine Geschwister. {} Familie ist klein.","Seine"],
- ["Du hast zwei Fahrräder. Das sind {} Fahrräder.","deine"],
- ["Ihr habt eine Batterie. Das ist {} Batterie.","eure"],
- ["Sie (oni) haben einen Sohn. Das ist {} Sohn.","ihr"]
+ ["Aida liebt {} Kinder sehr.","ihre"],
+ ["Wo leben {} Geschwister, Herr Ultimo?","Ihre"]
 ]},
 possChoice:{title:"Który zaimek?", instr:"Kliknij poprawną formę.", type:"choice", items:[
  ["___ Großeltern tanzen gern. (ihr = wy)",["Euer","Eure"],"Eure"],
@@ -601,7 +792,7 @@ possChoice:{title:"Który zaimek?", instr:"Kliknij poprawną formę.", type:"cho
  ["Das ist Tina. ___ Mann heißt Tom.",["Sein","Ihr","Ihre"],"Ihr"],
  ["Das ist Tom. ___ Frau heißt Tina.",["Seine","Ihre","Sein"],"Seine"]
 ]},
-genitive:{title:"Czyje to jest? (-s)", instr:"Wpisz imię z -s.", type:"gap", items:[
+genitive:{title:"Czyje to jest? (-s)", instr:"Wpisz imię z -s albo bez.", type:"gap", items:[
  ["Amelie hat ein Buch. Das ist {} Buch.","Amelies"],
  ["Martha hat einen Computer. Das ist {} Computer.","Marthas"],
  ["Leon hat drei Hefte. Das sind {} Hefte.","Leons"],
@@ -610,30 +801,14 @@ genitive:{title:"Czyje to jest? (-s)", instr:"Wpisz imię z -s.", type:"gap", it
  ["Tinas Brüder = die Brüder von {}","Tina"]
 ]},
 plural:{title:"Rodzajnik i liczba mnoga", instr:"Wpisz rodzajnik w liczbie pojedynczej i formę liczby mnogiej.", type:"gap", items:[
- ["{} Bild → die {}",["das","Bilder"]],
- ["{} Fenster → die {}",["das","Fenster"]],
- ["{} Frau → die {}",["die","Frauen"]],
- ["{} Stuhl → die {}",["der","Stühle"]],
- ["{} Tochter → die {}",["die","Töchter"]],
- ["{} Frage → die {}",["die","Fragen"]],
- ["{} Wort → die {}",["das","Wörter"]],
- ["{} Tag → die {}",["der","Tage"]],
- ["{} Bruder → die {}",["der","Brüder"]],
- ["{} Cousin → die {}",["der","Cousins"]],
- ["{} Neffe → die {}",["der","Neffen"]],
- ["{} Familie → die {}",["die","Familien"]],
- ["{} Schauspielerin → die {}",["die","Schauspielerinnen"]],
- ["{} Kind → die {}",["das","Kinder"]],
- ["{} Mann → die {}",["der","Männer"]],
- ["{} Sohn → die {}",["der","Söhne"]],
- ["{} Mutter → die {}",["die","Mütter"]],
- ["{} Onkel → die {}",["der","Onkel"]],
- ["{} Foto → die {}",["das","Fotos"]],
- ["{} Tante → die {}",["die","Tanten"]],
- ["{} Buch → die {}",["das","Bücher"]],
- ["{} Friseur → die {}",["der","Friseure"]],
- ["{} Steward → die {}",["der","Stewards"]],
- ["{} Schauspieler → die {}",["der","Schauspieler"]]
+ ["{} Bild → die {}",["das","Bilder"]],["{} Fenster → die {}",["das","Fenster"]],["{} Frau → die {}",["die","Frauen"]],
+ ["{} Stuhl → die {}",["der","Stühle"]],["{} Tochter → die {}",["die","Töchter"]],["{} Frage → die {}",["die","Fragen"]],
+ ["{} Wort → die {}",["das","Wörter"]],["{} Tag → die {}",["der","Tage"]],["{} Bruder → die {}",["der","Brüder"]],
+ ["{} Cousin → die {}",["der","Cousins"]],["{} Neffe → die {}",["der","Neffen"]],["{} Familie → die {}",["die","Familien"]],
+ ["{} Schauspielerin → die {}",["die","Schauspielerinnen"]],["{} Kind → die {}",["das","Kinder"]],["{} Mann → die {}",["der","Männer"]],
+ ["{} Sohn → die {}",["der","Söhne"]],["{} Mutter → die {}",["die","Mütter"]],["{} Onkel → die {}",["der","Onkel"]],
+ ["{} Foto → die {}",["das","Fotos"]],["{} Tante → die {}",["die","Tanten"]],["{} Buch → die {}",["das","Bücher"]],
+ ["{} Friseur → die {}",["der","Friseure"]],["{} Steward → die {}",["der","Stewards"]],["{} Schauspieler → die {}",["der","Schauspieler"]]
 ]},
 days:{title:"Dni i pory dnia", instr:"Uzupełnij.", type:"gap", items:[
  ["Heute ist Montag, morgen ist {}.","Dienstag"],
@@ -645,9 +820,9 @@ days:{title:"Dni i pory dnia", instr:"Uzupełnij.", type:"gap", items:[
  ["Um 15 Uhr ist es am {}, um 20 Uhr am {}.",["Nachmittag","Abend"]],
  ["Um 2 Uhr ist es {}.","in der Nacht"]
 ]},
-preps:{title:"Przyimki", instr:"Wpisz przyimek (razem z rodzajnikiem, jeśli trzeba).", type:"gap", items:[
+preps:{title:"Przyimki", instr:"Wpisz przyimek, a jeśli trzeba, także rodzajnik.", type:"gap", items:[
  ["Wir kommen {} Schweiz.","aus der"],
- ["Ich lebe jetzt {} Polen.","in"],
+ ["Wir leben jetzt {} Tschechien.","in"],
  ["Tom kommt {} Sonntag.","am"],
  ["{} Nacht schlafe ich.","In der"],
  ["Der Kurs beginnt {} 9 Uhr.","um"],
@@ -660,27 +835,65 @@ preps:{title:"Przyimki", instr:"Wpisz przyimek (razem z rodzajnikiem, jeśli trz
  ["Die Hauptstadt {} Tschechien ist Prag.","von"],
  ["Amalia ist {} Dänemark.","aus"],
  ["Andreas kommt {} Ukraine.","aus der"],
- ["Antonio kommt {} Italien.","aus"],
+ ["Der Pub ist {} Prag, im Zentrum.","in"],
  ["Wir sind {} 20 Uhr im Pub.","um"]
 ]},
 jobs:{title:"Forma żeńska zawodu", instr:"Wpisz formę żeńską.", type:"gap", items:[
- ["Er ist Musiker. Sie ist {}.","Musikerin"],
- ["Er ist Koch. Sie ist {}.","Köchin"],
- ["Er ist Arzt. Sie ist {}.","Ärztin"],
- ["Er ist Lehrer. Sie ist {}.","Lehrerin"],
- ["Er ist Friseur. Sie ist {}.","Friseurin"],
- ["Er ist Manager. Sie ist {}.","Managerin"],
- ["Er ist Erzieher. Sie ist {}.","Erzieherin"],
- ["Er ist Steward. Sie ist {}.","Stewardess"],
- ["Er ist Krankenpfleger. Sie ist {}.","Krankenpflegerin|Krankenschwester"],
- ["Er ist Schauspieler. Sie ist {}.","Schauspielerin"],
- ["Er ist Kapitän. Sie ist {}.","Kapitänin"],
- ["Er ist Schneider. Sie ist {}.","Schneiderin"]
+ ["Er ist Musiker. Sie ist {}.","Musikerin"],["Er ist Koch. Sie ist {}.","Köchin"],["Er ist Arzt. Sie ist {}.","Ärztin"],
+ ["Er ist Lehrer. Sie ist {}.","Lehrerin"],["Er ist Friseur. Sie ist {}.","Friseurin"],["Er ist Manager. Sie ist {}.","Managerin"],
+ ["Er ist Erzieher. Sie ist {}.","Erzieherin"],["Er ist Steward. Sie ist {}.","Stewardess"],
+ ["Er ist Krankenpfleger. Sie ist {}.","Krankenpflegerin|Krankenschwester"],["Er ist Schauspieler. Sie ist {}.","Schauspielerin"],
+ ["Er ist Kapitän. Sie ist {}.","Kapitänin"],["Er ist Schneider. Sie ist {}.","Schneiderin"]
 ]},
 family:{title:"Rodzina", instr:"Uzupełnij parę albo słowo zbiorcze.", type:"gap", items:[
  ["Vater und {}","Mutter"],["Bruder und {}","Schwester"],["Sohn und {}","Tochter"],["Opa und {}","Oma"],
  ["Onkel und {}","Tante"],["Großvater und {}","Großmutter"],["Neffe und {}","Nichte"],["Cousin und {}","Cousine"],
  ["Vater + Mutter = die {}","Eltern"],["Bruder + Schwester = die {}","Geschwister"],["Oma + Opa = die {}","Großeltern"]
+]},
+answers:{title:"Odpowiedz pełnym zdaniem", instr:"Użyj podpowiedzi z nawiasu.", type:"full", items:[
+ ["Kommen Sie aus Ägypten? (Nein – Brasilien)","Nein, ich komme aus Brasilien."],
+ ["Wie heißen Sie? (Eva)","Ich heiße Eva.|Mein Name ist Eva."],
+ ["Haben Sie am Samstag frei? (Ja)","Ja, ich habe am Samstag frei.|Ja, am Samstag habe ich frei."],
+ ["Was ist das? (Handy)","Das ist ein Handy."],
+ ["Sind Sie hier neu? (Ja)","Ja, ich bin hier neu."],
+ ["Wie spät ist es? (21:00)","Es ist neun Uhr am Abend.|Es ist einundzwanzig Uhr.|Es ist neun Uhr abends.|Es ist neun Uhr."],
+ ["Heißt du Simona? (Nein – Lisa)","Nein, ich heiße Lisa."],
+ ["Wie viele Geschwister hast du? (2)","Ich habe zwei Geschwister."],
+ ["Was sind Sie von Beruf? (Lehrer)","Ich bin Lehrer.|Ich bin Lehrer von Beruf.|Ich arbeite als Lehrer."],
+ ["Wann ist Raul geboren? (1987)","Raul ist 1987 geboren.|Raul ist neunzehnhundertsiebenundachtzig geboren.|Er ist 1987 geboren.|Er ist neunzehnhundertsiebenundachtzig geboren."]
+]},
+freizeit:{title:"Czas wolny i Lieblings-", instr:"Wpisz czasownik w odpowiedniej formie albo brakujące słowo.", type:"gap", items:[
+ ["Ich {} gern. Meine Familie findet mein Essen toll. (gotować)","koche"],
+ ["Am Freitag {} ich mit Paula Tennis. (grać)","spiele"],
+ ["Ich {} oft im Internet. (surfować)","surfe"],
+ ["Am Abend {} ich gern Musik. (słuchać)","höre"],
+ ["Das Meer liebe ich. {} finde ich toll. (pływanie)","Schwimmen"],
+ ["Hausarbeit {} ich nicht gern. (robić)","mache"],
+ ["Mein Bruder lebt in Spanien. Wir {} am Sonntag. (rozmawiać na Skypie)","skypen"],
+ ["Englisch und Spanisch: {} lerne ich gern. (języki)","Sprachen"],
+ ["Was ist deine Lieblings{}? – Die Sieben. (liczba)","zahl"],
+ ["Wer ist dein Lieblings{}? – Brad Pitt. (aktor)","schauspieler"],
+ ["Wie heißt deine Lieblings{}? – Wien. (miasto)","stadt"]
+]},
+adjectives:{title:"Który przymiotnik pasuje?", instr:"Kliknij słowo, które pasuje do sensu.", type:"choice", items:[
+ ["Das Hotel ist nicht gut, es ist ___.",["schön","schrecklich"],"schrecklich"],
+ ["Ich lese gern. Bücher sind sehr ___.",["langweilig","interessant"],"interessant"],
+ ["Findest du Comics toll? – Nein, Comics sind ___.",["schön","langweilig"],"langweilig"],
+ ["Krakau ist meine Lieblingsstadt. Sie ist ___.",["toll","schrecklich"],"toll"],
+ ["Jazz finde ich super, er ist ___.",["schrecklich","schön"],"schön"],
+ ["Ich habe Heimweh. Hier ist es ___.",["toll","schrecklich"],"schrecklich"]
+]},
+synonyms:{title:"Richtig oder falsch?", instr:"Czy oba zdania znaczą to samo?", type:"choice", opts:["richtig","falsch"], items:[
+ ["Wie schreibt man das? = Wie buchstabiert man das?","richtig"],
+ ["Es ist zehn Uhr am Vormittag. = Es ist Mittag.","falsch"],
+ ["Ich bin Lukas. = Mein Vorname ist Lukas.","richtig"],
+ ["Das ist kein Tisch. = Das ist ein Tisch.","falsch"],
+ ["Tut mir leid. = Entschuldigung.","richtig"],
+ ["Wir wohnen in Krakau. = Wir leben in Krakau.","richtig"],
+ ["Ich bin Koch. = Ich arbeite als Koch.","richtig"],
+ ["Ich tanze gern. = Tanzen finde ich langweilig.","falsch"],
+ ["Was meinen Sie? = Was glauben Sie?","richtig"],
+ ["Mein Lieblingsonkel heißt Jan. = Onkel Jan ist schrecklich.","falsch"]
 ]}
 };
 
@@ -698,7 +911,6 @@ function year(y){ const r=y%100; if(y>=2000) return "zweitausend"+(y-2000?num(y-
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-
 function timeAlts(h,m){
   const H=h%12||12, N=(h+1)%12||12, hw=x=>x===1?"eins":num(x);
   const inf=[];
@@ -716,8 +928,9 @@ function timeAlts(h,m){
   const all=[...inf,...off];
   return [...all, ...all.map(s=>"Es ist "+s)];
 }
+const timeItem=(h,m)=>({type:"gap",q:`${h}:${String(m).padStart(2,"0")} → {}`,a:[timeAlts(h,m).join("|")],wide:true});
 const GEN = {
-  genNumbers:{title:"Liczby słownie", instr:"Napisz liczbę słowami (jednym wyrazem). „Losuj nowe” daje kolejny zestaw.", gen(){
+  genNumbers:{title:"Liczby słownie", instr:"Napisz liczbę słowami, jednym wyrazem. „Losuj nowe” daje kolejny zestaw.", gen(){
     const set=new Set(); while(set.size<8){ set.add(pick([rnd(13,19),rnd(21,99),rnd(21,99),rnd(21,99),100,rnd(3,9)*10])); }
     return [...set].map(n=>({type:"gap",q:n+" = {}",a:[numAlts(n).join("|")]}));
   }},
@@ -726,16 +939,16 @@ const GEN = {
     return shuffle(names).slice(0,6).map(nm=>{ const y=pick([rnd(1940,1999),rnd(1960,1999),rnd(2000,2025)]);
       return {type:"gap",q:`${nm} ist {} geboren. (${y})`,a:[year(y)]}; });
   }},
-  genTime:{title:"Wie spät ist es?", instr:"Napisz godzinę potocznie albo oficjalnie (obie wersje są OK, „es ist” możesz pominąć).", gen(){
+  genTime:{title:"Wie spät ist es?", instr:"Wpisz godzinę potocznie albo oficjalnie. Obie wersje są dobre, a „Es ist” możesz pominąć.", gen(){
     const out=[]; const seen=new Set();
-    while(out.length<8){ const h=rnd(1,23), m=pick([0,5,10,15,20,25,30,35,40,45,50,55]); const k=h+":"+m; if(seen.has(k)) continue; seen.add(k);
-      out.push({type:"gap",q:`${h}:${String(m).padStart(2,"0")} → {}`,a:[timeAlts(h,m).join("|")],wide:true}); }
+    shuffle([[10,30],[8,50],[11,45],[13,5],[9,35]]).slice(0,3).forEach(([h,m])=>{ seen.add(h+":"+m); out.push(timeItem(h,m)); });
+    while(out.length<8){ const h=rnd(1,23), m=pick([0,5,10,15,20,25,30,35,40,45,50,55]); const k=h+":"+m; if(seen.has(k)) continue; seen.add(k); out.push(timeItem(h,m)); }
     return out;
   }}
 };
 
 /* ======================= OCENA ======================= */
-const strip=s=>s.replace(/[.,!?;:„“"]/g,"").replace(/\s+/g," ").trim();
+const strip=s=>s.replace(/[.,!?;:„“”"]/g,"").replace(/\s+/g," ").trim();
 const low=s=>strip(s).toLowerCase();
 const loose=s=>low(s).replace(/ä/g,"a").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ß/g,"ss").replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u");
 function judge(val, alts){
@@ -748,6 +961,11 @@ function judge(val, alts){
 }
 const firstAlt=a=>a.split("|")[0];
 
+/* ======================= ZAPIS WYNIKÓW ======================= */
+const store={ get(k){ try{return JSON.parse(localStorage.getItem("kn:"+k));}catch(e){return null;} },
+  set(k,v){ try{localStorage.setItem("kn:"+k,JSON.stringify(v));}catch(e){} } };
+function saveBest(id,pct){ if(!id) return; const b=store.get("best:"+id); if(b==null||pct>b) store.set("best:"+id,pct); renderTiles(); }
+
 /* ======================= RENDER ======================= */
 function normItems(def){
   return def.items.map(it=>{
@@ -757,29 +975,32 @@ function normItems(def){
   });
 }
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
-function qHTML(q){ return esc(q).replace(/\[(.+?)\]/g,"<u><b>$1</b></u>"); }
+function qHTML(q){ return esc(q).replace(/\[(.+?)\]/g,"<u>$1</u>"); }
 
 function renderExercise(el, def, items){
   el.innerHTML="";
-  const h=document.createElement("h4"); h.textContent=def.title; el.appendChild(h);
-  const p=document.createElement("p"); p.className="instr"; p.textContent=def.instr; el.appendChild(p);
+  def._shown=false;
+  const head=document.createElement("div"); head.className="ex-head";
+  head.innerHTML=`<h4>${esc(def.title)}</h4><div class="instr">${esc(def.instr)}</div>`; el.appendChild(head);
   const recs=[];
   items.forEach((it,i)=>{
     const row=document.createElement("div"); row.className="item"+(it.type==="full"?" full":"");
-    const n=document.createElement("span"); n.className="num"; n.textContent=(i+1)+"."; row.appendChild(n);
+    const n=document.createElement("span"); n.className="num"; n.textContent=i+1; row.appendChild(n);
     const qs=document.createElement("span"); qs.className="q";
     if(it.tag){ const t=document.createElement("span"); t.className="tag"; t.textContent=it.tag; qs.appendChild(t); }
     const fb=document.createElement("div"); fb.className="fb";
     const rec={it,fb,inputs:[],state:null};
+    const onKey=inp=>e=>{ if(e.key==="Enter"){ e.preventDefault(); checkRec(rec); updateScore(el,recs,def,true); focusNext(inp);} };
     if(it.type==="gap"){
       const parts=it.q.split("{}");
       parts.forEach((part,j)=>{
         qs.appendChild(document.createTextNode(part));
         if(j<parts.length-1){
           const inp=document.createElement("input"); inp.className="g"; inp.autocomplete="off"; inp.spellcheck=false;
+          inp.setAttribute("autocapitalize","off"); inp.setAttribute("autocorrect","off");
           const len=Math.max(...it.a[j].split("|").slice(0,2).map(s=>s.length));
-          inp.style.width=Math.min(Math.max(len+3,6),it.wide?34:28)+"ch";
-          inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); checkRec(rec); focusNext(inp);} });
+          inp.style.width=`min(${Math.min(Math.max(len+3,6),it.wide?34:26)}ch, calc(100vw - 110px))`;
+          inp.addEventListener("keydown",onKey(inp));
           rec.inputs.push(inp); qs.appendChild(inp);
         }
       });
@@ -787,16 +1008,17 @@ function renderExercise(el, def, items){
     } else if(it.type==="full"){
       qs.innerHTML+=qHTML(it.q); row.appendChild(qs);
       const inp=document.createElement("input"); inp.className="g wide"; inp.autocomplete="off"; inp.spellcheck=false;
-      inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); checkRec(rec); focusNext(inp);} });
+      inp.setAttribute("autocapitalize","sentences"); inp.setAttribute("autocorrect","off"); inp.placeholder="Twoja odpowiedź";
+      inp.addEventListener("keydown",onKey(inp));
       rec.inputs.push(inp); row.appendChild(inp);
     } else {
       qs.innerHTML+=qHTML(it.q)+" "; row.appendChild(qs);
       const box=document.createElement("span"); box.className="opts";
       it.opts.forEach(o=>{ const b=document.createElement("button"); b.type="button"; b.textContent=o;
-        b.onclick=()=>{ if(rec.state==="ok") return;
-          if(o===it.a){ b.className="ok"; rec.state = rec.state==="bad"?"bad-fixed":"ok"; fb.className="fb"; fb.textContent=""; if(rec.state==="bad-fixed") rec.state="bad"; else rec.state="ok"; box.querySelectorAll("button").forEach(x=>x.disabled=true); }
-          else { b.className="bad"; rec.state="bad"; fb.className="fb bad"; fb.textContent="✗ Spróbuj jeszcze raz"; }
-          rec.answered=true; updateScore(el,recs,true);
+        b.onclick=()=>{
+          if(o===it.a){ b.className="ok"; if(rec.state!=="bad") rec.state="ok"; fb.className="fb"; fb.textContent=""; box.querySelectorAll("button").forEach(x=>x.disabled=true); }
+          else { b.className="bad"; rec.state="bad"; fb.className="fb bad"; fb.textContent="Spróbuj jeszcze raz"; }
+          rec.answered=true; updateScore(el,recs,def,true);
         };
         box.appendChild(b); });
       rec.box=box; row.appendChild(box);
@@ -804,14 +1026,13 @@ function renderExercise(el, def, items){
     row.appendChild(fb); el.appendChild(row); recs.push(rec);
   });
   const ctrl=document.createElement("div"); ctrl.className="ctrl";
-  const mk=(t,cls,fn)=>{const b=document.createElement("button"); b.type="button"; b.textContent=t; if(cls) b.className=cls; b.onclick=fn; ctrl.appendChild(b); return b;};
-  if(items.some(it=>it.type!=="choice")) mk("Sprawdź","primary",()=>{ recs.forEach(r=>{ if(r.it.type!=="choice") checkRec(r); }); updateScore(el,recs,false); });
-  mk("Pokaż odpowiedzi","",()=>recs.forEach(showRec));
-  mk("Wyczyść","",()=>renderExercise(el,def,items));
-  if(def.regen) mk("Losuj nowe","",()=>{ const ni=def.regen(); renderExercise(el,def,ni); });
+  const mk=(t,cls,fn)=>{const b=document.createElement("button"); b.type="button"; b.textContent=t; b.className="btn"+(cls?" "+cls:""); b.onclick=fn; ctrl.appendChild(b); return b;};
+  if(items.some(it=>it.type!=="choice")) mk("Sprawdź","primary",()=>{ recs.forEach(r=>{ if(r.it.type!=="choice") checkRec(r); }); updateScore(el,recs,def,false); });
+  mk("Pokaż odpowiedzi","",()=>{ def._shown=true; recs.forEach(showRec); });
+  mk("Wyczyść","plain",()=>renderExercise(el,def,items));
+  if(def.regen) mk("Losuj nowe","plain",()=>renderExercise(el,def,def.regen()));
   const sc=document.createElement("span"); sc.className="score"; ctrl.appendChild(sc);
   el.appendChild(ctrl);
-  el._recs=recs;
 }
 function focusNext(inp){
   const all=[...document.querySelectorAll("input.g")]; const i=all.indexOf(inp);
@@ -819,70 +1040,94 @@ function focusNext(inp){
 }
 function checkRec(rec){
   const it=rec.it; let allOk=true; const wrong=[]; const notes=[];
-  if(rec.inputs.every(inp=>!strip(inp.value))){ // puste: nie zdradzamy odpowiedzi
+  if(rec.inputs.every(inp=>!strip(inp.value))){
     rec.inputs.forEach(inp=>inp.classList.remove("ok","bad","almost"));
-    rec.state=null; rec.fb.className="fb"; rec.fb.textContent="Bez odpowiedzi"; return;
+    rec.state=null; rec.answered=false; rec.fb.className="fb"; rec.fb.textContent=""; return;
   }
   rec.inputs.forEach((inp,j)=>{
     const alts=it.type==="full"?it.a:it.a[j];
     const r=judge(inp.value,alts);
     inp.classList.remove("ok","bad","almost");
     if(r==="ok"){ inp.classList.add("ok"); }
-    else if(r==="case"){ inp.classList.add("ok"); notes.push("uwaga na wielką/małą literę: "+firstAlt(alts)); }
-    else if(r==="almost"){ inp.classList.add("almost"); allOk=false; notes.push("prawie! pisz z umlautem/ß: "+firstAlt(alts)); }
+    else if(r==="case"){ inp.classList.add("ok"); notes.push("uważaj na wielkie litery: "+firstAlt(alts)); }
+    else if(r==="almost"){ inp.classList.add("almost"); allOk=false; notes.push("prawie, pisz z umlautem albo ß: "+firstAlt(alts)); }
     else { inp.classList.add("bad"); allOk=false; wrong.push(firstAlt(alts)); }
   });
   rec.state=allOk?"ok":"bad"; rec.answered=true;
-  if(allOk){ rec.fb.className="fb ok"; rec.fb.textContent=notes.length?"✓ "+notes.join("; "):""; }
-  else if(wrong.length){ rec.fb.className="fb bad"; rec.fb.textContent="✗ Poprawnie: "+(it.type==="full"?firstAlt(it.a):it.a.map(firstAlt).join(" … "))+(notes.length?" ("+notes.join("; ")+")":""); }
-  else { rec.fb.className="fb almost"; rec.fb.textContent="≈ "+notes.join("; "); }
+  if(allOk){ rec.fb.className="fb ok"; rec.fb.textContent=notes.length?"Dobrze, ale "+notes.join("; "):""; }
+  else if(wrong.length){ rec.fb.className="fb bad"; rec.fb.textContent="Poprawnie: "+(it.type==="full"?firstAlt(it.a):it.a.map(firstAlt).join(" … "))+(notes.length?" ("+notes.join("; ")+")":""); }
+  else { rec.fb.className="fb almost"; rec.fb.textContent=notes.join("; "); }
 }
 function showRec(rec){
   const it=rec.it;
   if(it.type==="choice"){ rec.box.querySelectorAll("button").forEach(b=>{ if(b.textContent===it.a && !b.classList.contains("ok")) b.classList.add("show"); }); return; }
   rec.inputs.forEach((inp,j)=>{ if(inp.classList.contains("ok")) return; inp.value=firstAlt(it.type==="full"?it.a:it.a[j]); inp.classList.remove("bad","almost"); });
   const alts=it.type==="full"?it.a.split("|"):null;
-  if(alts&&alts.length>1){ rec.fb.className="fb"; rec.fb.textContent="Też poprawnie: "+alts.slice(1).join(" / "); }
+  if(alts&&alts.length>1){ rec.fb.className="fb"; rec.fb.textContent="Też dobrze: "+alts.slice(1).join(" / "); }
 }
-function updateScore(el,recs,onlyChoice){
+function updateScore(el,recs,def,partial){
   const sc=el.querySelector(".score"); const tot=recs.length;
   const answered=recs.filter(r=>r.answered).length;
   const ok=recs.filter(r=>r.state==="ok").length;
-  if(onlyChoice && answered<tot && recs.every(r=>r.it.type==="choice")){ sc.textContent=`${ok} / ${answered} (zostało ${tot-answered})`; sc.className="score"; return; }
+  if(partial && answered<tot){ sc.textContent=`${ok} z ${answered} dobrze · zostało ${tot-answered}`; sc.className="score"; return; }
   const pct=Math.round(ok/tot*100);
-  sc.textContent=`Wynik: ${ok} / ${tot} (${pct}%)`;
+  sc.textContent=`${ok} / ${tot} · ${pct}%`;
   sc.className="score "+(pct>=80?"good":pct>=50?"mid":"low");
+  if(answered===tot && !def._shown) saveBest(def.id,pct);
 }
 
 /* ======================= KOLOS ======================= */
-const TAGS={verbs:"czasowniki",seinhaben:"sein/haben",qwords:"pytania",questions:"pytania",wordorder:"szyk",doch:"ja/nein/doch",
+const TAGS={verbs:"czasowniki",seinhaben:"sein/haben",qwords:"pytania",scramble:"pytania",questions:"pytania",wordorder:"szyk",doch:"doch",
   articles:"rodzajnik",einder:"rodzajnik",negation:"kein/nicht",possessive:"mein/dein",possChoice:"mein/dein",genitive:"-s",
-  plural:"l. mnoga",days:"dni",preps:"przyimki",jobs:"zawody",family:"rodzina",genNumbers:"liczby",genYears:"lata",genTime:"godzina"};
-const QUOTA={verbs:3,seinhaben:3,qwords:2,questions:3,wordorder:1,doch:1,articles:3,einder:1,negation:3,possessive:3,possChoice:1,genitive:1,plural:2,preps:2,jobs:1};
+  plural:"l. mnoga",days:"dni",preps:"przyimki",jobs:"zawody",family:"rodzina",answers:"odpowiedź",freizeit:"zwroty",adjectives:"zwroty",synonyms:"zwroty"};
+const QUOTA={verbs:3,seinhaben:3,qwords:1,scramble:1,questions:2,wordorder:1,doch:1,articles:3,einder:1,negation:2,possessive:3,possChoice:1,genitive:1,plural:2,preps:2,jobs:1,family:1,answers:1,freizeit:1,synonyms:1};
 function buildKolos(){
   let items=[];
   for(const [k,n] of Object.entries(QUOTA)){
-    const its=shuffle(normItems(EX[k]).slice()).slice(0,n).map(it=>({...it,tag:TAGS[k]}));
-    items.push(...its);
+    items.push(...shuffle(normItems(EX[k]).slice()).slice(0,n).map(it=>({...it,tag:TAGS[k]})));
   }
-  items.push(...GEN.genNumbers.gen().slice(0,2).map(it=>({...it,tag:"liczby"})));
-  items.push(...GEN.genTime.gen().slice(0,2).map(it=>({...it,tag:"godzina"})));
+  items.push({...GEN.genNumbers.gen()[0],tag:"liczby"});
+  items.push({...GEN.genTime.gen()[0],tag:"godzina"});
   items.push({...GEN.genYears.gen()[0],tag:"lata"});
   return shuffle(items).slice(0,30);
+}
+
+/* ======================= KAFELKI ======================= */
+function renderTiles(){
+  const box=document.getElementById("tiles"); if(!box) return;
+  box.innerHTML="";
+  document.querySelectorAll("section.part[data-title]").forEach((s,i)=>{
+    const ids=[...s.querySelectorAll(".ex")].map(e=>e.dataset.ex);
+    const done=ids.filter(id=>(store.get("best:"+id)||0)>=80).length;
+    const isK=s.id==="kolos"; const best=isK?store.get("best:kolos"):null;
+    const a=document.createElement("a"); a.className="tile"; a.href="#"+s.id;
+    const st=isK?(best!=null?"Najlepszy wynik: "+best+"%":"Jeszcze nie pisany"):(done+" z "+ids.length+" ćwiczeń na 80%+");
+    const good=isK?(best>=80):(done===ids.length);
+    a.innerHTML=`<span class="n">${isK?"Na koniec":"Dział "+(i+1)}</span><b>${s.dataset.title}</b><span class="d">${s.dataset.desc}</span><span class="st${good?" good":""}">${st}</span>`;
+    box.appendChild(a);
+  });
 }
 
 /* ======================= START ======================= */
 document.querySelectorAll(".ex").forEach(el=>{
   const key=el.dataset.ex;
-  if(EX[key]){ renderExercise(el,EX[key],normItems(EX[key])); }
-  else if(GEN[key]){ const g=GEN[key]; const def={title:g.title,instr:g.instr,regen:()=>g.gen()}; renderExercise(el,def,g.gen()); }
-  else if(key==="kolos"){ const def={title:"Kolos – Lektion 1–2",instr:"Każde zadanie ma oznaczony dział. Odpowiedzi wybierane kliknięciem oceniają się od razu.",regen:buildKolos}; renderExercise(el,def,buildKolos()); }
+  if(EX[key]){ const def={...EX[key],id:key}; renderExercise(el,def,normItems(def)); }
+  else if(GEN[key]){ const g=GEN[key]; const def={title:g.title,instr:g.instr,id:key,regen:()=>g.gen()}; renderExercise(el,def,g.gen()); }
+  else if(key==="kolos"){ const def={title:"Kolos – Lektion 1 i 2",instr:"Każde zadanie ma oznaczony dział. Zadania z wyborem oceniają się od razu po kliknięciu.",id:"kolos",regen:buildKolos}; renderExercise(el,def,buildKolos()); }
 });
+renderTiles();
 
-// klawiatura umlautów
-let lastInput=null;
-document.addEventListener("focusin",e=>{ if(e.target.matches("input.g")) lastInput=e.target; });
-document.querySelectorAll("#kbd button").forEach(b=>{
+// aktywny link w menu
+const links=[...document.querySelectorAll(".links a:not(.cta)")];
+const obs=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id)); } }); },{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("section.part").forEach(s=>obs.observe(s));
+
+// klawiatura umlautów: pokazuje się przy wpisywaniu
+const kbd=document.getElementById("kbd"); let lastInput=null, hideT=null;
+document.addEventListener("focusin",e=>{ if(e.target.matches("input.g")){ lastInput=e.target; clearTimeout(hideT); kbd.classList.add("show"); } });
+document.addEventListener("focusout",e=>{ if(e.target.matches("input.g")){ hideT=setTimeout(()=>{ const a=document.activeElement; if(!a||!a.matches("input.g")) kbd.classList.remove("show"); },150); } });
+kbd.querySelectorAll("button").forEach(b=>{
+  b.addEventListener("pointerdown",e=>e.preventDefault());
   b.addEventListener("mousedown",e=>e.preventDefault());
   b.addEventListener("click",()=>{ if(!lastInput) return; const i=lastInput, s=i.selectionStart??i.value.length, e=i.selectionEnd??s;
     i.value=i.value.slice(0,s)+b.textContent+i.value.slice(e); i.focus(); i.setSelectionRange(s+1,s+1); });

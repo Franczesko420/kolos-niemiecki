@@ -4,7 +4,7 @@ Strona do nauki przed kolokwium z gramatyki niemieckiej (Motive A1, Lektion 1–
 
 Adres: https://franczesko420.github.io/kolos-niemiecki/
 
-- Działa bez logowania, także na telefonie. Odpowiedzi nie są nigdzie zapisywane ani wysyłane.
+- Działa bez logowania, także na telefonie. Najlepsze wyniki zapisują się tylko w przeglądarce (localStorage) i nigdzie nie są wysyłane.
 - Cała strona to jeden plik `index.html`.
 
 ## Informacje prawne
