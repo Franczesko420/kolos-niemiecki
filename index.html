@@ -163,6 +163,47 @@ input.almost{border-color:var(--warn); background:var(--warn-soft)}
 .qa .a{color:var(--blue)}
 @media (max-width:560px){ .qa div{grid-template-columns:1fr; gap:2px} }
 
+/* próbny kolos w formacie Motive */
+.exam-bar{position:sticky; top:calc(var(--nav-h) + 8px); z-index:10; display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  background:rgba(28,28,30,.85); backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border:1px solid var(--sep-soft); border-radius:980px; padding:8px 8px 8px 18px; margin:18px 0}
+.exam-bar b{font-size:15px}
+.exam-bar .clock{font-variant-numeric:tabular-nums; color:var(--ink2); font-size:14px}
+.exam-bar .prog{color:var(--ink3); font-size:14px; margin-right:auto}
+.exam-part{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:36px 0 4px; padding-bottom:8px; border-bottom:1px solid var(--sep)}
+.exam-part h3{margin:0; font-size:26px}
+.exam-part span{color:var(--ink2); font-size:15px; font-weight:600; font-variant-numeric:tabular-nums}
+.exam-part span.got{color:var(--ink)}
+.ex-head .hrow{display:flex; justify-content:space-between; gap:12px; align-items:baseline}
+.ex-head .tpts{flex:none; font-size:13px; font-weight:600; color:var(--ink3); font-variant-numeric:tabular-nums}
+.ex-head .tpts.full{color:var(--ok)} .ex-head .tpts.part{color:var(--warn)} .ex-head .tpts.zero{color:var(--bad)}
+.ex-head .de-instr{font-weight:600}
+.bank{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.bank span{font-size:14px; padding:5px 11px; border-radius:980px; border:1px dashed var(--card3); color:var(--ink)}
+.item .q.dialog{line-height:2.3}
+.opts button.sel{background:var(--accent-soft); border-color:var(--accent); color:var(--ink)}
+.order{flex-basis:100%; padding-left:30px; display:grid; gap:8px}
+.order .seq,.order .pool{display:flex; flex-wrap:wrap; gap:6px; min-height:36px; align-items:center}
+.order .seq{border:1px dashed var(--card3); border-radius:var(--r1); padding:6px}
+.order .seq:empty::before{content:"Klikaj słowa poniżej po kolei"; color:var(--ink3); font-size:14px; padding-left:6px}
+.order button{font:500 15px/1 var(--font); padding:8px 12px; border-radius:980px; border:1px solid transparent; background:var(--card2); color:var(--ink); cursor:pointer}
+.order .seq button{background:var(--accent-soft); border-color:var(--accent)}
+.order .seq button i{color:var(--ink3); margin-right:6px; font-size:12px}
+.order.ok .seq{border-color:var(--ok); border-style:solid} .order.bad .seq{border-color:var(--bad); border-style:solid}
+.exam-end{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:22px 0}
+.result{background:var(--card); border-radius:var(--r3); padding:22px; margin:18px 0}
+.result .big{font:700 clamp(40px,8vw,64px)/1 var(--display); letter-spacing:-.04em}
+.result .big small{font-size:.4em; color:var(--ink2); letter-spacing:-.01em; font-weight:600; margin-left:8px}
+.result .verdict{font-size:19px; font-weight:600; margin:10px 0 18px}
+.rparts{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+.rparts div{background:var(--card2); border-radius:var(--r2); padding:14px}
+.rparts b{display:block; font-size:22px; letter-spacing:-.02em}
+.rparts span{font-size:13px; color:var(--ink2)}
+.rparts em{display:block; font-style:normal; font-size:13px; margin-top:4px}
+.rparts em.g{color:var(--ok)} .rparts em.m{color:var(--warn)} .rparts em.l{color:var(--bad)}
+@media (max-width:560px){ .rparts{grid-template-columns:1fr} .exam-bar{border-radius:var(--r2)} }
+.result ul{margin-top:14px}
+
 /* klawiatura umlautów: pływająca pigułka, widoczna przy wpisywaniu */
 .kbd{position:fixed; left:50%; bottom:max(16px,env(safe-area-inset-bottom,0px)); transform:translate(-50%,160%); z-index:40;
   display:flex; gap:4px; padding:6px; border-radius:980px; background:rgba(44,44,46,.85);
@@ -256,7 +297,7 @@ footer{max-width:1080px; margin:40px auto 0; padding:22px 20px 60px; border-top:
 <ol class="steps">
   <li><b>Przeczytaj teorię</b> w działach 1–9. Każdy dział zaczyna się od tego, co trzeba umieć.</li>
   <li><b>Zrób ćwiczenia</b> pod teorią. Enter sprawdza zadanie i przenosi do następnego.</li>
-  <li><b>Napisz <a href="#kolos">próbny kolos</a></b>: 30 losowych zadań ze wszystkich działów.</li>
+  <li><b>Napisz <a href="#kolos">próbny kolos</a></b>: 50 punktów w formacie testu Motive, z wynikiem dla każdej części.</li>
   <li><b>Wróć do najsłabszych działów.</b> Kafelki poniżej pokazują, gdzie masz już co najmniej 80%.</li>
 </ol>
 
@@ -599,13 +640,18 @@ footer{max-width:1080px; margin:40px auto 0; padding:22px 20px 60px; border-top:
 </section>
 
 <!-- ============ KOLOS ============ -->
-<section class="part" id="kolos" data-title="Próbny kolos" data-desc="30 losowych zadań ze wszystkich działów">
+<section class="part" id="kolos" data-title="Próbny kolos" data-desc="50 pkt w formacie testu Motive">
 <div class="sec-head">
   <div class="eyebrow">Na koniec</div>
   <h2>Próbny kolos</h2>
-  <p class="lead">30 losowych zadań ze wszystkich działów. Rozwiąż wszystkie i kliknij „Sprawdź”. Jeśli masz 80% albo więcej, jesteś dobrze przygotowany. „Losuj nowe” daje inny zestaw.</p>
+  <p class="lead">Zbudowany jak test z Motive: trzy części, 18 zadań i 50 punktów. Polecenia są po niemiecku, jak na kolosie, a pod nimi masz krótką podpowiedź po polsku. Wynik zobaczysz dopiero po kliknięciu „Oddaj kolos” na samym dole. Każdy nowy kolos losuje inne zadania.</p>
 </div>
-<div class="ex" data-ex="kolos"></div>
+<div class="note tipp">Pisz tak jak na kartce: bez zaglądania do teorii i z kontrolą czasu (zegar startuje przy pierwszej odpowiedzi). Progi oceny w każdej części są takie same jak w tabelce na końcu testów Motive.</div>
+<div id="exam"></div>
+
+<h3 class="ex-title">Szybki mix na rozgrzewkę</h3>
+<p class="muted">30 losowych krótkich zadań ze wszystkich działów, sprawdzanych od razu. Dobre na 10 minut przed kolosem.</p>
+<div class="ex" data-ex="mix"></div>
 </section>
 </main>
 
@@ -1038,9 +1084,9 @@ function focusNext(inp){
   const all=[...document.querySelectorAll("input.g")]; const i=all.indexOf(inp);
   if(i>=0&&i<all.length-1) all[i+1].focus();
 }
-function checkRec(rec){
+function checkRec(rec,reveal){
   const it=rec.it; let allOk=true; const wrong=[]; const notes=[];
-  if(rec.inputs.every(inp=>!strip(inp.value))){
+  if(!reveal && rec.inputs.every(inp=>!strip(inp.value))){
     rec.inputs.forEach(inp=>inp.classList.remove("ok","bad","almost"));
     rec.state=null; rec.answered=false; rec.fb.className="fb"; rec.fb.textContent=""; return;
   }
@@ -1092,6 +1138,215 @@ function buildKolos(){
   return shuffle(items).slice(0,30);
 }
 
+/* ======================= PRÓBNY KOLOS (FORMAT MOTIVE, 50 PKT) ======================= */
+const fmt=n=>String(Math.round(n*10)/10).replace(".",",");
+const mkEl=(tag,cls)=>{const e=document.createElement(tag); if(cls) e.className=cls; return e;};
+const GROUPS=["-(e)n","-e / ¨-e","-er / ¨-er","– / ¨","-s"];
+const PLURAL=[["die Mutter","– / ¨"],["der Schauspieler","– / ¨"],["die Tante","-(e)n"],["die Frau","-(e)n"],["der Cousin","-s"],
+ ["der Onkel","– / ¨"],["der Sohn","-e / ¨-e"],["der Mann","-er / ¨-er"],["das Kind","-er / ¨-er"],["der Friseur","-e / ¨-e"],
+ ["der Steward","-s"],["das Bild","-er / ¨-er"],["das Fenster","– / ¨"],["der Tag","-e / ¨-e"],["das Foto","-s"],["die Frage","-(e)n"],
+ ["der Stuhl","-e / ¨-e"],["das Buch","-er / ¨-er"],["die Tochter","– / ¨"],["die Familie","-(e)n"],["der Bruder","– / ¨"],
+ ["das Wort","-er / ¨-er"],["der Neffe","-(e)n"],["das Hotel","-s"]];
+const DAYS=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
+const DAYTIMES=["Morgen","Vormittag","Mittag","Nachmittag","Abend","Nacht"];
+const DOCH=[
+ ["Da ist kein Heft.","Doch, da ist ein Heft."],
+ ["Das ist nicht das Café Luna.","Doch, das ist das Café Luna."],
+ ["Da ist keine Post.","Doch, da ist eine Post."],
+ ["Herr Costa kommt nicht aus Brasilien.","Doch, Herr Costa kommt aus Brasilien.|Doch, er kommt aus Brasilien."],
+ ["Das ist nicht die Telefonnummer von Ben.","Doch, das ist die Telefonnummer von Ben."],
+ ["Anna kommt nicht aus Polen.","Doch, Anna kommt aus Polen.|Doch, sie kommt aus Polen."],
+ ["Das ist kein Stuhl.","Doch, das ist ein Stuhl."],
+ ["Ihr habt am Montag nicht frei.","Doch, wir haben am Montag frei.|Doch, am Montag haben wir frei."],
+ ["Das ist nicht Frau Berger.","Doch, das ist Frau Berger."],
+ ["Da kommt kein Taxi.","Doch, da kommt ein Taxi."]
+];
+const DIALOGS=[
+ {a:["bin","habe","hast","glaube","kommt","heißt","ist"],
+  q:"Hallo Jonas,\nich {} jetzt in Wien. Heute {} ich frei, morgen nicht. Wann {} du frei? Ich {}, am Freitag.\nMorgen {} Lena. Wie {} ihr Bruder? Seine Telefonnummer {} wichtig."},
+ {a:["wann","morgen","bin","spät","Uhr","Nacht","leid"],
+  q:"– Hallo Martin, {} kommst du?\n– Ich komme {} nicht. Ich {} in Tokio.\n– Oh! Wie {} ist es denn in Tokio?\n– Es ist zwei {} in der {}.\n– Oh, tut mir {}!"},
+ {a:["Beruf","als","gern","Geschwister","verheiratet","Lieblings","finde"],
+  q:"– Was sind Sie von {}?\n– Ich arbeite {} Koch. Ich koche sehr {}.\n– Haben Sie {}?\n– Ja, zwei Brüder.\n– Sind Sie {}?\n– Ja, meine Frau heißt Anna.\n– Und Ihre {}stadt?\n– Wien. Wien {} ich toll."}
+];
+const take=(k,n,f)=>shuffle(normItems(EX[k]).filter(f||(()=>true))).slice(0,n);
+const withPts=(items,pts)=>items.map(it=>({...it,pts}));
+function buildExam(){
+  const d=pick(DIALOGS);
+  return [
+   {name:"Grammatik",max:18,tasks:[
+     {t:"Ergänzen Sie die Formen von sein und haben.",pl:"Wpisz właściwą formę sein albo haben.",sec:"czas",items:withPts(take("seinhaben",8,it=>it.a.length===1),0.5)},
+     {t:"Ergänzen Sie die Verben in der richtigen Form.",pl:"Wpisz czasownik z nawiasu w odpowiedniej formie.",sec:"czas",items:withPts(take("verbs",6),0.5)},
+     {t:"Schreiben Sie die Fragen.",pl:"Ułóż pytania z rozsypanki.",sec:"szyk",items:withPts(take("scramble",3),1)},
+     {t:"Was ist richtig? Kreuzen Sie an.",pl:"Wybierz rodzajnik: der, die czy das.",sec:"rodz",items:withPts(take("articles",4),0.5)},
+     {t:"Schreiben Sie die Sätze mit kein- oder nicht.",pl:"Napisz zdania z przeczeniem.",sec:"rodz",items:withPts(take("negation",4),0.5)},
+     {t:"Ergänzen Sie die Possessivartikel.",pl:"Wpisz zaimek dzierżawczy z właściwą końcówką.",sec:"pos",items:withPts(take("possessive",4),0.5)},
+     {t:"Ordnen Sie zu: Wie ist der Plural?",pl:"Wybierz grupę, do której należy liczba mnoga.",sec:"pl",items:withPts(shuffle(PLURAL.slice()).slice(0,4).map(([w,g])=>({type:"choice",q:w,opts:GROUPS,a:g})),0.5)}
+   ]},
+   {name:"Wortschatz",max:6.5,tasks:[
+     {t:"Ordnen Sie.",pl:"Klikaj słowa w dobrej kolejności. Kliknięcie słowa na górze cofa je na dół.",sec:"licz",items:[{type:"order",q:"Die Wochentage",a:DAYS,pts:1},{type:"order",q:"Die Tageszeiten (am Morgen → in der Nacht)",a:DAYTIMES,pts:1}]},
+     {t:"Schreiben Sie die Zahlen.",pl:"Napisz liczby słowami.",sec:"licz",items:withPts(GEN.genNumbers.gen().slice(0,3),0.5)},
+     {t:"Wie spät ist es?",pl:"Napisz godzinę słowami (potocznie albo oficjalnie).",sec:"licz",items:withPts(GEN.genTime.gen().slice(0,2),0.5)},
+     {t:"Ergänzen Sie.",pl:"Uzupełnij parę w rodzinie.",sec:"zaw",items:withPts(take("family",2,it=>!it.q.includes("=")),0.5)},
+     {t:"Berufe: Ergänzen Sie die weibliche Form.",pl:"Wpisz żeńską formę zawodu.",sec:"zaw",items:withPts(take("jobs",2),0.5)}
+   ]},
+   {name:"Redemittel",max:25.5,tasks:[
+     {t:"Was passt? Ergänzen Sie.",pl:"Wstaw słowa z ramki. Każde pasuje dokładnie raz.",sec:"zwroty",bank:d.a,items:[{type:"gap",q:d.q,a:d.a,pts:1,perGap:true}]},
+     {t:"Ergänzen Sie die Fragen.",pl:"Zapytaj o podkreśloną część zdania.",sec:"szyk",items:withPts(take("questions",5),1)},
+     {t:"Richtig oder falsch? Kreuzen Sie an.",pl:"Czy oba zdania znaczą to samo?",sec:"zwroty",items:withPts(take("synonyms",5),0.5)},
+     {t:"Antworten Sie.",pl:"Odpowiedz pełnym zdaniem, użyj podpowiedzi z nawiasu.",sec:"zwroty",items:withPts(take("answers",6),1)},
+     {t:"Antworten Sie mit doch.",pl:"Nie zgódź się: odpowiedz zdaniem zaczynającym się od „Doch”.",sec:"szyk",items:withPts(shuffle(DOCH.slice()).slice(0,5).map(([q,a])=>({type:"full",q,a})),1)}
+   ]}
+  ];
+}
+function mkInput(alts,wide,full){
+  const inp=mkEl("input","g"+(full?" wide":"")); inp.autocomplete="off"; inp.spellcheck=false;
+  inp.setAttribute("autocorrect","off"); inp.setAttribute("autocapitalize",full?"sentences":"off");
+  if(full) inp.placeholder="Twoja odpowiedź";
+  else { const len=Math.max(...alts.split("|").slice(0,2).map(s=>s.length)); inp.style.width=`min(${Math.min(Math.max(len+3,7),wide?34:26)}ch, calc(100vw - 110px))`; }
+  inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); focusNext(inp); } });
+  return inp;
+}
+function examItem(box,it,i,st){
+  const row=mkEl("div","item"+(it.type==="full"?" full":""));
+  const n=mkEl("span","num"); n.textContent=it.perGap?"":String.fromCharCode(97+i); row.appendChild(n);
+  const qs=mkEl("span","q"+(it.perGap?" dialog":""));
+  const fb=mkEl("div","fb"); const rec={it,fb,inputs:[],state:null};
+  if(it.type==="gap"){
+    const parts=it.q.split("{}");
+    parts.forEach((part,j)=>{
+      part.split("\n").forEach((line,k)=>{ if(k) qs.appendChild(document.createElement("br")); qs.appendChild(document.createTextNode(line)); });
+      if(j<parts.length-1){ const inp=mkInput(it.a[j],it.wide); rec.inputs.push(inp); qs.appendChild(inp); }
+    });
+    row.appendChild(qs);
+  } else if(it.type==="full"){
+    qs.innerHTML=qHTML(it.q); row.appendChild(qs);
+    const inp=mkInput(null,false,true); rec.inputs.push(inp); row.appendChild(inp);
+  } else if(it.type==="choice"){
+    qs.innerHTML=qHTML(it.q)+" "; row.appendChild(qs);
+    const bx=mkEl("span","opts");
+    it.opts.forEach(o=>{ const b=document.createElement("button"); b.type="button"; b.textContent=o;
+      b.onclick=()=>{ if(st.done) return; rec.sel=o; bx.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b)); updateProg(st); };
+      bx.appendChild(b); });
+    rec.box=bx; row.appendChild(bx);
+  } else if(it.type==="order"){
+    qs.textContent=it.q; row.appendChild(qs);
+    const o=mkEl("div","order"), seq=mkEl("div","seq"), pool=mkEl("div","pool"); o.append(seq,pool);
+    rec.seq=[]; rec.orderEl=o;
+    do { rec.pool=shuffle(it.a.slice()); } while(rec.pool.join()===it.a.join());
+    const redraw=()=>{
+      seq.innerHTML=""; pool.innerHTML="";
+      rec.seq.forEach((w,k)=>{ const b=document.createElement("button"); b.type="button"; b.innerHTML=`<i>${k+1}</i>${w}`;
+        b.onclick=()=>{ if(st.done) return; rec.seq.splice(k,1); redraw(); updateProg(st); }; seq.appendChild(b); });
+      rec.pool.filter(w=>!rec.seq.includes(w)).forEach(w=>{ const b=document.createElement("button"); b.type="button"; b.textContent=w;
+        b.onclick=()=>{ if(st.done) return; startClock(st); rec.seq.push(w); redraw(); updateProg(st); }; pool.appendChild(b); });
+    };
+    redraw(); row.appendChild(o);
+  }
+  row.appendChild(fb); box.appendChild(row);
+  return rec;
+}
+function answeredRec(r){
+  if(r.it.type==="choice") return !!r.sel;
+  if(r.it.type==="order") return r.seq.length===r.it.a.length;
+  return r.inputs.some(i=>strip(i.value));
+}
+function updateProg(st){ const a=st.recs.filter(answeredRec).length; st.prog.textContent=`Odpowiedzi: ${a} z ${st.recs.length}`; }
+function startClock(st){
+  if(st.start||st.done) return; st.start=Date.now();
+  st.timer=setInterval(()=>{ st.clock.textContent=mmss(Date.now()-st.start); },1000);
+}
+const mmss=ms=>{ const s=Math.floor(ms/1000); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
+function gradeRec(r){
+  const it=r.it;
+  if(it.type==="gap"||it.type==="full"){
+    checkRec(r,true);
+    r.inputs.forEach(i=>i.readOnly=true);
+    if(it.perGap) return r.inputs.filter((inp,j)=>["ok","case"].includes(judge(inp.value,it.a[j]))).length*it.pts;
+    return r.state==="ok"?it.pts:0;
+  }
+  if(it.type==="choice"){
+    r.box.querySelectorAll("button").forEach(b=>{ b.disabled=true;
+      if(b.textContent===r.sel) b.className=r.sel===it.a?"ok":"bad"; else if(b.textContent===it.a) b.className="show"; });
+    if(r.sel!==it.a){ r.fb.className="fb bad"; r.fb.textContent=(r.sel?"":"Bez odpowiedzi. ")+"Poprawnie: "+it.a; }
+    return r.sel===it.a?it.pts:0;
+  }
+  const ok=r.seq.join()===it.a.join();
+  r.orderEl.classList.add(ok?"ok":"bad");
+  if(!ok){ r.fb.className="fb bad"; r.fb.textContent="Poprawnie: "+it.a.join(" → "); }
+  return ok?it.pts:0;
+}
+const BANDS={Grammatik:[14,9],Wortschatz:[5,2],Redemittel:[20,14]};
+function renderExam(){
+  const root=document.getElementById("exam"); if(!root) return;
+  const st={parts:buildExam(),recs:[],start:null,timer:null,done:false};
+  window.__exam=st;
+  root.innerHTML="";
+  const mkBtn=(t,cls,fn)=>{ const b=mkEl("button","btn"+(cls?" "+cls:"")); b.type="button"; b.textContent=t; b.onclick=fn; return b; };
+  const bar=mkEl("div","exam-bar"); bar.innerHTML=`<b>Kolos · 50 pkt</b><span class="clock">0:00</span><span class="prog"></span>`;
+  st.clock=bar.querySelector(".clock"); st.prog=bar.querySelector(".prog");
+  const topSubmit=mkBtn("Oddaj kolos","primary",()=>submit()); bar.appendChild(topSubmit);
+  root.appendChild(bar);
+  let no=0;
+  st.parts.forEach(p=>{
+    const ph=mkEl("div","exam-part"); ph.innerHTML=`<h3>${p.name}</h3><span>${fmt(p.max)} pkt</span>`; p.head=ph.querySelector("span"); root.appendChild(ph);
+    p.tasks.forEach(t=>{
+      no++; t.no=no; t.recs=[];
+      t.max=t.items.reduce((s,it)=>s+it.pts*(it.perGap?it.a.length:1),0);
+      const box=mkEl("div","ex"), h=mkEl("div","ex-head");
+      h.innerHTML=`<div class="hrow"><h4>${no}. ${esc(t.t)}</h4><span class="tpts">${fmt(t.max)} pkt</span></div><div class="instr">${esc(t.pl)}</div>`;
+      if(t.bank){ const b=mkEl("div","bank"); shuffle(t.bank.slice()).forEach(w=>{ const s=mkEl("span"); s.textContent=w; b.appendChild(s); }); h.appendChild(b); }
+      t.ptsEl=h.querySelector(".tpts"); box.appendChild(h);
+      t.items.forEach((it,i)=>{ const r=examItem(box,it,i,st); t.recs.push(r); st.recs.push(r); });
+      root.appendChild(box);
+    });
+  });
+  const end=mkEl("div","exam-end");
+  const endSubmit=mkBtn("Oddaj kolos","primary",()=>submit());
+  end.append(endSubmit, mkBtn("Nowy kolos","plain",()=>{
+    if(!st.done && st.recs.some(answeredRec) && !confirm("Zacząć nowy kolos? Obecne odpowiedzi znikną.")) return;
+    clearInterval(st.timer); renderExam(); document.getElementById("kolos").scrollIntoView();
+  }));
+  root.appendChild(end);
+  const res=mkEl("div"); root.appendChild(res);
+  root.addEventListener("input",()=>{ startClock(st); updateProg(st); });
+  updateProg(st);
+
+  function submit(){
+    if(st.done) return;
+    const left=st.recs.filter(r=>!answeredRec(r)).length;
+    if(left && !confirm(`Bez odpowiedzi zostało ${left} z ${st.recs.length} zadań. Oddać mimo to?`)) return;
+    st.done=true; clearInterval(st.timer);
+    const time=st.start?mmss(Date.now()-st.start):null;
+    let total=0; const weak=[];
+    st.parts.forEach(p=>{
+      p.got=0;
+      p.tasks.forEach(t=>{
+        t.got=t.recs.reduce((s,r)=>s+gradeRec(r),0); p.got+=t.got;
+        t.ptsEl.textContent=`${fmt(t.got)} / ${fmt(t.max)} pkt`;
+        t.ptsEl.classList.add(t.got>=t.max-1e-9?"full":t.got>0?"part":"zero");
+        if(t.got/t.max<0.6) weak.push(t);
+      });
+      total+=p.got; p.head.textContent=`${fmt(p.got)} / ${fmt(p.max)} pkt`; p.head.className="got";
+    });
+    const pct=Math.round(total/50*100);
+    topSubmit.remove(); endSubmit.remove(); bar.style.position="static";
+    st.prog.textContent=`Wynik: ${fmt(total)} / 50 pkt`;
+    const verdict=pct>=80?"Jesteś dobrze przygotowany.":pct>=60?"Nieźle. Powtórz jeszcze działy z listy poniżej.":"Jeszcze trochę nauki. Zacznij od działów z listy poniżej.";
+    const parts=st.parts.map(p=>{ const [g,m]=BANDS[p.name]; const [c,txt]=p.got>=g?["g","☺☺☺ bardzo dobrze"]:p.got>=m?["m","☺ w porządku"]:["l","☹ do powtórki"];
+      return `<div><span>${p.name}</span><b>${fmt(p.got)} / ${fmt(p.max)}</b><em class="${c}">${txt}</em></div>`; }).join("");
+    const names={czas:"Czasowniki",szyk:"Pytania i szyk",rodz:"Rodzajniki",pos:"Zaimki dzierżawcze",pl:"Liczba mnoga",licz:"Liczby i godziny",zaw:"Zawody i rodzina",zwroty:"Zwroty"};
+    res.innerHTML=`<div class="result"><div class="big">${fmt(total)}<small>/ 50 pkt · ${pct}%</small></div>
+      <div class="verdict">${verdict}${time?` <span class="muted" style="font-weight:400">Czas: ${time}.</span>`:""}</div>
+      <div class="rparts">${parts}</div>
+      ${weak.length?`<p style="margin:18px 0 0"><b>Do powtórki</b> (poniżej 60% punktów):</p><ul class="small">${weak.map(t=>`<li>Zadanie ${t.no}: ${esc(t.t)} – ${fmt(t.got)}/${fmt(t.max)} pkt · <a href="#${t.sec}">${names[t.sec]}</a></li>`).join("")}</ul>`:`<p style="margin:18px 0 0" class="muted">Żadne zadanie nie spadło poniżej 60%. Błędy i poprawne odpowiedzi widzisz przy zadaniach powyżej.</p>`}
+      <div class="exam-end" style="margin-bottom:0"></div></div>`;
+    res.querySelector(".exam-end").appendChild(mkBtn("Nowy kolos","primary",()=>{ renderExam(); document.getElementById("kolos").scrollIntoView(); }));
+    saveBest("kolos",pct);
+    res.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}
+
 /* ======================= KAFELKI ======================= */
 function renderTiles(){
   const box=document.getElementById("tiles"); if(!box) return;
@@ -1113,8 +1368,9 @@ document.querySelectorAll(".ex").forEach(el=>{
   const key=el.dataset.ex;
   if(EX[key]){ const def={...EX[key],id:key}; renderExercise(el,def,normItems(def)); }
   else if(GEN[key]){ const g=GEN[key]; const def={title:g.title,instr:g.instr,id:key,regen:()=>g.gen()}; renderExercise(el,def,g.gen()); }
-  else if(key==="kolos"){ const def={title:"Kolos – Lektion 1 i 2",instr:"Każde zadanie ma oznaczony dział. Zadania z wyborem oceniają się od razu po kliknięciu.",id:"kolos",regen:buildKolos}; renderExercise(el,def,buildKolos()); }
+  else if(key==="mix"){ const def={title:"Szybki mix – Lektion 1 i 2",instr:"Każde zadanie ma oznaczony dział. Zadania z wyborem oceniają się od razu po kliknięciu.",id:"mix",regen:buildKolos}; renderExercise(el,def,buildKolos()); }
 });
+renderExam();
 renderTiles();
 
 // aktywny link w menu
