@@ -62,6 +62,20 @@ main{max-width:1080px; margin:0 auto; padding:0 20px}
 .hero .sub{font-size:clamp(19px,2.4vw,24px); line-height:1.35; color:var(--ink2); max-width:720px; margin:18px auto 0; font-weight:500; letter-spacing:-.015em}
 .hero .actions{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:28px}
 section.part{padding:56px 0 24px; border-top:1px solid var(--sep-soft)}
+/* podstrony: na raz widać tylko jeden dział */
+.js-pages section.part,.js-pages .hero{display:none}
+.js-pages section.part.on,.js-pages .hero.on{display:block}
+.js-pages section.part.on:not(#zakres){border-top:0; padding-top:44px}
+.js-pages section.part.on{animation:pagein .25s ease-out}
+@keyframes pagein{from{opacity:0; transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){ .js-pages section.part.on{animation:none} }
+.pager{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:40px 0 8px}
+.pager a{background:var(--card); border-radius:var(--r3); padding:16px 18px; color:var(--ink); display:flex; flex-direction:column; gap:4px; transition:background .15s}
+.pager a:hover{background:var(--card2); text-decoration:none}
+.pager a span{font-size:13px; color:var(--ink2)}
+.pager a b{font-size:17px; letter-spacing:-.015em}
+.pager a.next{text-align:right; grid-column:2}
+.crumb{font-size:14px; margin-bottom:6px; display:inline-block}
 .sec-head{margin-bottom:24px}
 .sec-head .eyebrow{margin-bottom:6px}
 .sec-head h2{font-size:clamp(30px,4.6vw,44px); line-height:1.1; font-weight:700; letter-spacing:-.03em}
@@ -221,7 +235,8 @@ footer{max-width:1080px; margin:40px auto 0; padding:22px 20px 60px; border-top:
 @media print{
   :root{--bg:#fff; --card:#fff; --ink:#111; --ink2:#333; --ink3:#555; --accent:#5b3fc4; --blue:#0b5394}
   body{background:#fff; color:#111}
-  .nav,.ex,.ex-title,.kbd,footer,.hero .actions,.tiles{display:none!important}
+  .nav,.ex,.ex-title,.kbd,footer,.hero .actions,.tiles,.pager,.crumb,#exam,#kolos{display:none!important}
+  .js-pages section.part,.js-pages .hero{display:block!important; animation:none!important}
   .card,.tbl,.note{border:1px solid #ccc} section.part{break-inside:avoid-page}
 }
 </style>
@@ -229,9 +244,9 @@ footer{max-width:1080px; margin:40px auto 0; padding:22px 20px 60px; border-top:
 <body>
 
 <div class="nav"><div class="nav-in">
-  <a class="brand" href="#top"><b class="dot"></b><span>Kolos z niemieckiego</span></a>
+  <a class="brand" href="#start"><b class="dot"></b><span>Kolos z niemieckiego</span></a>
   <nav class="links">
-    <a href="#zakres">Zakres</a>
+    <a href="#start">Start</a>
     <a href="#czas">Czasowniki</a>
     <a href="#szyk">Pytania</a>
     <a href="#rodz">Rodzajniki</a>
@@ -245,15 +260,15 @@ footer{max-width:1080px; margin:40px auto 0; padding:22px 20px 60px; border-top:
   </nav>
 </div></div>
 
-<main id="top">
+<main>
 
-<div class="hero">
+<div class="hero" id="start">
   <div class="eyebrow">Motive A1 · Lektion 1 i 2</div>
   <h1>Kolos z niemieckiego.</h1>
   <p class="sub">Cała gramatyka i zwroty z dwóch pierwszych lekcji: krótko po polsku, z ćwiczeniami, które same się sprawdzają.</p>
   <div class="actions">
-    <a class="btn primary" href="#zakres">Co będzie na kolosie</a>
-    <a class="btn" href="#kolos">Od razu próbny kolos</a>
+    <a class="btn primary" href="#czas">Zacznij naukę</a>
+    <a class="btn" href="#kolos">Próbny kolos</a>
   </div>
 </div>
 
@@ -1373,10 +1388,41 @@ document.querySelectorAll(".ex").forEach(el=>{
 renderExam();
 renderTiles();
 
-// aktywny link w menu
-const links=[...document.querySelectorAll(".links a:not(.cta)")];
-const obs=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id)); } }); },{rootMargin:"-45% 0px -50% 0px"});
-document.querySelectorAll("section.part").forEach(s=>obs.observe(s));
+/* ======================= PODSTRONY ======================= */
+// Każdy dział to osobna podstrona (adres #czas, #szyk…). Start = nagłówek + „Co będzie na kolosie”.
+document.documentElement.classList.add("js-pages");
+const hero=document.querySelector(".hero");
+const pages=[...document.querySelectorAll("section.part")].filter(s=>s.id!=="zakres");
+const navLinks=[...document.querySelectorAll(".links a")];
+pages.forEach((s,i)=>{
+  const crumb=mkEl("a","crumb"); crumb.href="#start"; crumb.textContent="← Wszystkie działy";
+  s.insertBefore(crumb,s.firstChild);
+  const pager=mkEl("nav","pager");
+  const prev=pages[i-1], next=pages[i+1];
+  const lbl=p=>p.id==="kolos"?"Próbny kolos":p.querySelector(".sec-head h2").textContent;
+  if(prev) pager.innerHTML+=`<a class="prev" href="#${prev.id}"><span>← Poprzedni</span><b>${lbl(prev)}</b></a>`;
+  else pager.innerHTML+=`<a class="prev" href="#start"><span>← Wróć</span><b>Start</b></a>`;
+  if(next) pager.innerHTML+=`<a class="next" href="#${next.id}"><span>Następny →</span><b>${lbl(next)}</b></a>`;
+  s.appendChild(pager);
+});
+const BASE_TITLE=document.title;
+function route(){
+  const id=(location.hash||"").slice(1);
+  const page=pages.find(p=>p.id===id);
+  const home=!page;
+  hero.classList.toggle("on",home);
+  document.getElementById("zakres").classList.toggle("on",home);
+  pages.forEach(p=>p.classList.toggle("on",p===page));
+  const cur=home?"start":page.id;
+  navLinks.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+cur && !l.classList.contains("cta")));
+  const act=navLinks.find(l=>l.getAttribute("href")==="#"+cur); if(act) act.scrollIntoView({block:"nearest",inline:"center"});
+  document.title=home?BASE_TITLE:(page.dataset.title+" · "+BASE_TITLE);
+  if(home) renderTiles();
+  if(id==="zakres") document.getElementById("zakres").scrollIntoView();
+  else window.scrollTo({top:0,behavior:"instant"});
+}
+window.addEventListener("hashchange",route);
+route();
 
 // klawiatura umlautów: pokazuje się przy wpisywaniu
 const kbd=document.getElementById("kbd"); let lastInput=null, hideT=null;
